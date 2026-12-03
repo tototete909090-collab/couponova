@@ -45,6 +45,13 @@
 - إفصاح: قد يحصل الموقع على عمولة أو مكافآت إحالة عند استخدام الرمز وفق شروط برنامج المكافآت في ايهرب، دون أي تكلفة إضافية على المستخدم.
 - لا نؤكد نسبة خصم محددة لهذا الرمز، وقيمة الخصم وشروط الأهلية يحددهما ايهرب.
 
+## رمز إحالة تيمو (Temu)
+
+- الرمز rfb557552 هو رمز إحالة مالك الموقع، ويُجرَّب في تطبيق تيمو مع التحقق من العرض الظاهر قبل الدفع.
+- القسم موجود في الصفحة الرئيسية العربية وقسم مقابل في الصفحة الإنجليزية.
+- إفصاح: قد يحصل الموقع على عمولة أو مكافآت إحالة عند استخدام الرمز وفق شروط برنامج تيمو، دون أي تكلفة إضافية على المستخدم.
+- لا نؤكد نسبة خصم محددة لهذا الرمز، ولا يوجد تسجيل يوثق استخدامه داخل تطبيق تيمو.
+
 ## معلومات الموقع والسياسات
 
 - [من نحن](https://codewafra.com/about/)
@@ -76,7 +83,7 @@
 
 ## English summary
 
-Code Wafra is an independent guide to SHEIN app search codes and coupons. S4T32 is a search code typed into the SHEIN app search field; it is not a guaranteed checkout discount. The coupons recorded in a single account on 18 November 2026 are described with their conditions and caps and are not presented as available to every user or still running. The site also documents an iHerb referral code (MJA7369) and discloses that it may earn a commission or referral reward on that code, at no extra cost to the user. Code Wafra is not affiliated with SHEIN and does not claim endorsement.
+Code Wafra is an independent guide to SHEIN app search codes and coupons. S4T32 is a search code typed into the SHEIN app search field; it is not a guaranteed checkout discount. The coupons recorded in a single account on 18 November 2026 are described with their conditions and caps and are not presented as available to every user or still running. The site also documents an iHerb referral code (MJA7369) and a Temu affiliate code (rfb557552) and discloses that it may earn a commission or referral reward on those codes, at no extra cost to the user. Code Wafra is not affiliated with SHEIN and does not claim endorsement.
 
 ## معلومات الفهرسة والاستخدام
 
