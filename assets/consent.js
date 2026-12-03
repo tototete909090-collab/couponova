@@ -1,4 +1,6 @@
-/* Code Wafra measurement consent. Loads the Google tag only after explicit accept. */
+/* Code Wafra measurement consent.
+   Consent Mode v2: the Google tag loads on every page view, but Google only receives
+   cookieless, consent-denied pings until the visitor accepts. Cookies follow consent. */
 (function () {
   "use strict";
   var TAG_ID = "G-2K5VH08D0T"; /* replaced with the confirmed G- ID at publish */
@@ -32,34 +34,51 @@
       });
     });
   }
-  function loadTag() {
-    if (window.__cwTagLoaded) return;
-    window.__cwTagLoaded = true;
+  /* strip the entire query and fragment from the address bar BEFORE loading the tag,
+     so no event can carry link additions (any value could contain personal data).
+     Cost: campaign-level (utm) attribution is lost; visit sources remain visible
+     as referring site names (e.g. google.com, instagram.com) via strict-origin. */
+  try {
+    if (location.search || location.hash) {
+      history.replaceState(null, "", location.pathname);
+    }
+  } catch (e) {}
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+    wait_for_update: 500
+  });
+  (function () {
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + TAG_ID;
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    /* strip the entire query and fragment from the address bar BEFORE loading the tag,
-       so no event can carry link additions (any value could contain personal data).
-       Cost: campaign-level (utm) attribution is lost; visit sources remain visible
-       as referring site names (e.g. google.com, instagram.com) via strict-origin. */
-    try {
-      if (location.search || location.hash) {
-        history.replaceState(null, "", location.pathname);
-      }
-    } catch (e) {}
-    window.gtag("js", new Date());
-    window.gtag("config", TAG_ID);
+  })();
+  window.gtag("js", new Date());
+  window.gtag("config", TAG_ID);
+
+  function applyConsent(granted) {
+    var v = granted ? "granted" : "denied";
+    window.gtag("consent", "update", {
+      ad_storage: v,
+      ad_user_data: v,
+      ad_personalization: v,
+      analytics_storage: v
+    });
   }
   function withdraw() {
-    window["ga-disable-" + TAG_ID] = true; /* stops further events for this property */
+    /* consent stays denied, so Google keeps only cookieless pings; cookies are removed */
     deleteAnalyticsCookies();
     write("rejected");
+    applyConsent(false);
   }
   window.cwConsentWithdraw = withdraw;
-  window.cwConsentAccept = function () { write("accepted"); loadTag(); };
+  window.cwConsentAccept = function () { write("accepted"); applyConsent(true); };
 
   function banner() {
     if (read()) return;
@@ -91,15 +110,16 @@
     var no = document.createElement("button");
     no.type = "button";
     no.textContent = T.reject;
-    ok.addEventListener("click", function () { write("accepted"); loadTag(); box.remove(); });
-    no.addEventListener("click", function () { write("rejected"); box.remove(); });
+    ok.addEventListener("click", function () { write("accepted"); applyConsent(true); box.remove(); });
+    no.addEventListener("click", function () { write("rejected"); applyConsent(false); deleteAnalyticsCookies(); box.remove(); });
     row.appendChild(p); row.appendChild(no); row.appendChild(ok);
     box.appendChild(row);
     document.body.appendChild(box);
   }
 
   var c = read();
-  if (c && c.choice === "accepted") loadTag();
+  if (c && c.choice === "accepted") applyConsent(true);
+  else if (c && c.choice === "rejected") applyConsent(false);
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", banner);
   } else { banner(); }
