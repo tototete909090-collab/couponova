@@ -786,3 +786,6 @@ html[lang="ar"] .hero-code-strip .hero-code-label {
 .uk-facts {
   margin-top: 20px;
 }
+
+/* Accessibility: consent banner links must not rely on colour alone */
+#cwConsent a{text-decoration:underline}
