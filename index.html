@@ -148,6 +148,14 @@
 
   <script src="/assets/site.js" defer></script>
   <script src="/assets/consent.js" defer></script>
+<style id="code-pair-css">
+.code-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:18px auto 20px}
+.code-pair-box{background:var(--surface,#111);border:1px solid var(--line,#303030);border-radius:18px;padding:14px 16px;text-align:center}
+.code-pair-label{display:block;font-family:Cairo,sans-serif;font-weight:700;font-size:1rem;color:#fff;margin-bottom:8px}
+.code-pair-code{display:block;font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(1.6rem,4.5vw,2.2rem);color:var(--gold-bright,#f0d27a);letter-spacing:.04em;line-height:1.2;margin-bottom:10px}
+.code-pair-box .button{width:100%;justify-content:center}
+@media (max-width:560px){.code-pair{grid-template-columns:1fr;gap:10px;margin:12px auto 14px}.code-pair-box{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:10px 14px;text-align:right}.code-pair-label{grid-column:1/-1;margin:0;font-size:.95rem}.code-pair-code{margin:0;font-size:1.6rem;text-align:right}.code-pair-box .button{width:auto;padding:8px 16px}}
+</style>
 </head>
 
 <body class="content-page">
@@ -179,11 +187,20 @@
     <div class="container">
       <p class="eyebrow">CODE WAFRA · SHEIN</p>
 
-      <h1>
-        كود خصم شي ان
-        <br>
-        <span dir="ltr">S4T32</span>
-      </h1>
+      <h1>كود خصم شي ان والرمز</h1>
+
+      <div class="code-pair" role="group" aria-label="أكواد شي ان">
+        <div class="code-pair-box">
+          <span class="code-pair-label">كود المستخدم الجديد</span>
+          <strong class="code-pair-code" dir="ltr">S4T32</strong>
+          <button class="button" type="button" data-copy="S4T32" aria-label="نسخ الرمز S4T32">نسخ الرمز</button>
+        </div>
+        <div class="code-pair-box">
+          <span class="code-pair-label">رمز المستخدم العائد</span>
+          <strong class="code-pair-code" dir="ltr">8YPD64H</strong>
+          <button class="button" type="button" data-copy="8YPD64H" aria-label="نسخ الرمز 8YPD64H">نسخ الرمز</button>
+        </div>
+      </div>
 
       <div class="hero-code-strip">
         <span class="hero-code-label">كود خصم شي ان 2026</span>
