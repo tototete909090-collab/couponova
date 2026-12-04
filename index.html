@@ -156,6 +156,11 @@
 .code-pair-box .button{width:100%;justify-content:center}
 @media (max-width:560px){.code-pair{grid-template-columns:1fr;gap:10px;margin:12px auto 14px}.code-pair-box{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:10px 14px;text-align:right}.code-pair-label{grid-column:1/-1;margin:0;font-size:.8rem}.code-pair-code{margin:0;font-size:1.6rem;text-align:right}.code-pair-box .button{width:auto;padding:8px 16px}}
 .code-pair-code{cursor:pointer;margin-bottom:0;padding:4px 0;border-radius:12px;transition:background .15s}.code-pair-code:hover,.code-pair-code:focus-visible{background:rgba(240,210,122,.1);outline:none}.code-pair-code.is-copied{background:rgba(240,210,122,.22)}.code-pair-box{padding-bottom:12px}@media (max-width:560px){.code-pair-box{display:block;text-align:right}.code-pair-code{text-align:center;font-size:1.8rem}.code-pair-label{margin-bottom:2px}}
+.code-pair-box,.code-pair .code-pair-box{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;text-align:right}
+.code-pair-label{margin:0;font-size:.9rem;line-height:1.4}
+.code-pair-code{margin:0;text-align:left;font-size:clamp(1.5rem,3vw,2rem);white-space:nowrap}
+.hero-code-chip[data-code]{cursor:pointer}.hero-code-chip.is-copied{filter:brightness(1.2)}
+@media (max-width:560px){.code-pair-box,.code-pair .code-pair-box{display:flex;padding:10px 14px}.code-pair-label{font-size:.85rem}.code-pair-code{text-align:left;font-size:1.6rem}}
 </style>
 </head>
 
@@ -192,7 +197,7 @@
 
       <div class="code-pair" role="group" aria-label="أكواد شي ان">
         <div class="code-pair-box">
-          <span class="code-pair-label">كود المستخدم الجديد</span>
+          <span class="code-pair-label">كود خصم شي ان ورمز الجديد</span>
           <strong class="code-pair-code" dir="ltr" role="button" tabindex="0" data-code="S4T32" aria-label="انسخ الرمز S4T32">S4T32</strong>
         </div>
         <div class="code-pair-box">
@@ -203,10 +208,7 @@
 
       <div class="hero-code-strip">
         <span class="hero-code-label">كود خصم شي ان 2026</span>
-        <span class="hero-code-chip" dir="ltr">S4T32</span>
-        <button class="button" type="button" data-copy="S4T32" aria-label="نسخ الرمز S4T32">
-          نسخ الرمز
-        </button>
+        <span class="hero-code-chip" dir="ltr" role="button" tabindex="0" data-code="S4T32" aria-label="انسخ الرمز S4T32">S4T32</span>
       </div>
 
       <p class="hero-tagline">
@@ -863,7 +865,7 @@
 </footer>
 
 <script id="code-pair-js">
-(function(){var els=document.querySelectorAll('.code-pair-code[data-code]');
+(function(){var els=document.querySelectorAll('[data-code]');
 function copy(el){var c=el.getAttribute('data-code');
 function done(){el.classList.add('is-copied');setTimeout(function(){el.classList.remove('is-copied')},1200)}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(c).then(done,function(){})}
