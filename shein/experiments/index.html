@@ -200,6 +200,52 @@
           </div>
         </dl>
       </article>
+
+      <style id="cw-rate-css">
+.cw-rate{max-width:640px;margin:28px auto;padding:22px 24px;background:var(--surface,#111);border:1px solid var(--line,#303030);border-radius:var(--radius,18px);text-align:center;font-family:'Cairo',system-ui,sans-serif;color:var(--text,#f5f5f5)}
+.cw-rate h2{font-size:22px;line-height:1.5;margin:0 0 4px}
+.cw-rate .cw-sub{font-size:14px;margin:0 0 16px;color:#cfcfcf}
+.cw-rate .cw-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.cw-rate button{font-family:inherit;font-size:18px;font-weight:700;min-width:96px;min-height:46px;padding:8px 22px;border-radius:999px;border:1px solid var(--gold,#d4af37);background:transparent;color:var(--gold-bright,#f0d27a);cursor:pointer}
+.cw-rate button:hover,.cw-rate button:focus-visible{background:var(--gold,#d4af37);color:#111;outline:none}
+.cw-rate .cw-stars button{min-width:48px;padding:4px 8px;font-size:32px;line-height:1;border:0;color:#6b6b6b}
+.cw-rate .cw-stars button.on{color:var(--gold-bright,#f0d27a);background:transparent}
+.cw-rate .cw-stars button:hover,.cw-rate .cw-stars button:focus-visible{background:transparent;color:var(--gold-bright,#f0d27a)}
+.cw-rate .cw-msg{margin:10px 0 0;font-size:16px}
+.cw-rate .cw-avg{margin:14px 0 0;font-size:15px;color:#e6e6e6}
+.cw-rate [hidden]{display:none}
+#cw-rate-section[hidden]{display:none!important}
+</style>
+<div class="cw-rate-wrap" id="cw-rate-section"><div class="cw-rate" id="cw-rate" dir="rtl" lang="ar" role="group" aria-label="تقييم الزوار"><h2>هل استخدمت الرمز؟</h2><p class="cw-sub">رأي الزوار، وليس توثيقًا رسميًا</p><div class="cw-s1"><div class="cw-row"><button type="button" class="cw-yes">نعم</button><button type="button" class="cw-no">لا</button></div></div><div class="cw-s2" hidden><p class="cw-msg2">كيف كانت تجربتك؟</p><div class="cw-row cw-stars" dir="ltr"><button type="button" aria-label="1 نجوم">★</button><button type="button" aria-label="2 نجوم">★</button><button type="button" aria-label="3 نجوم">★</button><button type="button" aria-label="4 نجوم">★</button><button type="button" aria-label="5 نجوم">★</button></div></div><p class="cw-msg" hidden role="status"></p><p class="cw-avg" hidden></p></div></div>
+<script id="cw-rate-js">
+(function(){
+var API='https://codewafra-ratings.abdalaziz-a-aliii.workers.dev',KEY='cw_rate_done',box=document.getElementById('cw-rate');if(!box)return;
+var wrap=document.getElementById('cw-rate-section');if(wrap&&wrap.hasAttribute('hidden')&&/[?&]cwrate=preview/.test(location.search))wrap.removeAttribute('hidden');
+var $=function(s){return box.querySelector(s)};
+var step1=$('.cw-s1'),step2=$('.cw-s2'),msg=$('.cw-msg'),avg=$('.cw-avg'),stars=$('.cw-stars');
+var L={thanks:'شكرًا لك، سجّلنا رأيك.',already:'سجّلنا رأيك من قبل، شكرًا.',err:'تعذّر الإرسال الآن. حاول لاحقًا.',avg:'متوسط تقييم الزوار',of:'من 5',cnt:'تقييمًا'};
+function showAvg(s){if(s&&s.show&&s.count>=20){avg.textContent=L.avg+': '+s.avg+' '+L.of+' ('+s.count+' '+L.cnt+')';avg.hidden=false}}
+function done(t,s){step1.hidden=true;step2.hidden=true;msg.textContent=t;msg.hidden=false;showAvg(s)}
+function send(body){
+  try{localStorage.setItem(KEY,'1')}catch(e){}
+  fetch(API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+   .then(function(r){return r.json()}).then(function(d){done(d.already?L.already:L.thanks,d)})
+   .catch(function(){try{localStorage.removeItem(KEY)}catch(e){}done(L.err)});
+}
+var voted=false;try{voted=localStorage.getItem(KEY)==='1'}catch(e){}
+if(voted){done(L.already)}
+fetch(API+'/stats').then(function(r){return r.json()}).then(showAvg).catch(function(){});
+$('.cw-yes').addEventListener('click',function(){step1.hidden=true;step2.hidden=false});
+$('.cw-no').addEventListener('click',function(){send({used:false})});
+var bs=stars.querySelectorAll('button');
+bs.forEach(function(b,i){
+  b.addEventListener('mouseenter',function(){bs.forEach(function(x,j){x.classList.toggle('on',j<=i)})});
+  b.addEventListener('focus',function(){bs.forEach(function(x,j){x.classList.toggle('on',j<=i)})});
+  b.addEventListener('click',function(){send({used:true,stars:i+1})});
+});
+stars.addEventListener('mouseleave',function(){bs.forEach(function(x){x.classList.remove('on')})});
+})();
+</script>
     </div>
   </section>
 
