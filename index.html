@@ -428,7 +428,37 @@ $('.cw-send').addEventListener('click',function(){
     </div>
   </section>
 
-    <section class="section" id="codes-by-user">
+      <section class="section" id="evidence-brief">
+    <div class="container">
+      <h2>الدليل باختصار</h2>
+      <p>
+        <strong dir="ltr">S4T32</strong> رمز بحث داخل تطبيق شي ان، وليس خصمًا مضمونًا عند الدفع:
+        تكتبه في شريط البحث داخل التطبيق، ثم تقرأ القسائم التي تظهر لحسابك وبلدك وشروطها.
+      </p>
+      <p class="cw-evidence-line" id="cw-evidence-line">جارٍ تحميل ملخص تقييمات الزوار…</p>
+      <p>
+        <a class="text-link" href="/shein/experiments/">سجل التجارب: مدخل 5 ديسمبر 2026 مع لقطتي ملخص السلة قبل وبعد</a>.
+        ما في تلك اللقطتين يخص تلك التجربة وحدها، ولا نذكر نسبة خصم غير الأرقام الظاهرة فيها.
+      </p>
+      <p class="small-text muted">
+        التقييمات آراء زوار، وليست توثيقًا رسميًا من شي ان.
+      </p>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var el=document.getElementById('cw-evidence-line'); if(!el) return;
+    fetch('https://codewafra-ratings.abdalaziz-a-aliii.workers.dev/stats').then(function(r){return r.json()}).then(function(s){
+      if(!s||!s.count){ el.textContent='لا توجد تقييمات منشورة بعد.'; return; }
+      var t='تقييم الزوار: '+s.count+' تقييمًا';
+      if(s.show){ t+=' · المتوسط '+s.avg+' من 5 · '+s.pct+'% قالوا إن الرمز ظهر لهم'; }
+      el.textContent=t;
+    }).catch(function(){ el.textContent='تعذر تحميل ملخص التقييمات الآن.'; });
+  })();
+  </script>
+
+
+  <section class="section" id="codes-by-user">
     <div class="container">
       <h2>كود شي ان: للمستخدم الجديد وللمستخدم العائد</h2>
       <p>
