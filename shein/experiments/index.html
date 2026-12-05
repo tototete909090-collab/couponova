@@ -213,60 +213,107 @@
 .cw-rate .cw-stars button:hover,.cw-rate .cw-stars button:focus-visible{background:transparent;color:var(--gold-bright,#f0d27a)}
 .cw-rate .cw-msg{margin:10px 0 0;font-size:16px}
 .cw-rate .cw-avg{margin:14px 0 0;font-size:15px;color:#e6e6e6}
+.cw-rate .cw-s3{text-align:start;margin-top:6px}
+.cw-rate .cw-s3 textarea,.cw-rate .cw-s3 input{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;padding:10px 12px;margin:8px 0;border-radius:12px;border:1px solid var(--line,#303030);background:#0d0d0d;color:var(--text,#f5f5f5)}
+.cw-rate .cw-s3 textarea{min-height:84px;resize:vertical}
+.cw-rate .cw-note{font-size:13px;color:#a9a9a9;margin:2px 0 8px}
+.cw-rate .cw-s3 .cw-row{justify-content:flex-start}
+.cw-rate .cw-s3 button{font-size:16px;min-height:42px}
+.cw-rate .cw-send{background:var(--gold,#d4af37);color:#111}
+.cw-rate .cw-comments{margin-top:20px;padding-top:16px;border-top:1px solid var(--line,#303030);text-align:start}
+.cw-rate .cw-comments h3{font-size:17px;margin:0 0 10px}
+.cw-rate .cw-comments ul{list-style:none;margin:0;padding:0}
+.cw-rate .cw-comments li{padding:12px 0;border-bottom:1px solid #262626}
+.cw-rate .cw-comments li:last-child{border-bottom:0}
+.cw-rate .cw-cmeta{font-size:13px;color:#b9b9b9;margin:0 0 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cw-rate .cw-cstars{color:var(--gold-bright,#f0d27a);letter-spacing:1px}
+.cw-rate .cw-cname{color:#f5f5f5;font-weight:700}
+.cw-rate .cw-ctext{margin:0;font-size:15px;line-height:1.6}
+.cw-rate .cw-count{margin:14px 0 0;font-size:15px;color:#e6e6e6}
+.cw-rate .cw-summary{margin:6px 0 0;font-size:15px;color:#e6e6e6}
 .cw-rate [hidden]{display:none}
 #cw-rate-section[hidden]{display:none!important}
-</style>
-<div class="cw-rate-wrap" id="cw-rate-section"><div class="cw-rate" id="cw-rate" dir="rtl" lang="ar" role="group" aria-label="تقييم الزوار"><h2>هل استخدمت الرمز؟</h2><p class="cw-sub">رأي الزوار، وليس توثيقًا رسميًا</p><div class="cw-s1"><div class="cw-row"><button type="button" class="cw-yes">نعم</button><button type="button" class="cw-no">لا</button></div></div><div class="cw-s2" hidden><p class="cw-msg2">كيف كانت تجربتك؟</p><div class="cw-row cw-stars" dir="ltr"><button type="button" aria-label="1 نجوم">★</button><button type="button" aria-label="2 نجوم">★</button><button type="button" aria-label="3 نجوم">★</button><button type="button" aria-label="4 نجوم">★</button><button type="button" aria-label="5 نجوم">★</button></div></div><p class="cw-msg" hidden role="status"></p><p class="cw-avg" hidden></p></div></div>
+</style><style id="cw-rate-page-css">#log{padding-bottom:6px}#cw-rate-section .cw-rate{margin:22px auto 0}.cw-rate-wrap .related-links{margin:10px 0 0}
+<div class="cw-rate-wrap" id="cw-rate-section"><div class="cw-rate" id="cw-rate" dir="rtl" lang="ar" role="group" aria-label="تقييم الزوار"><h2>هل استخدمت الرمز؟</h2><p class="cw-sub">رأي الزوار، وليس توثيقًا رسميًا</p><div class="cw-s1"><div class="cw-row"><button type="button" class="cw-yes">نعم</button><button type="button" class="cw-no">لا</button></div></div><div class="cw-s2" hidden><p class="cw-msg2">كيف كانت تجربتك؟</p><div class="cw-row cw-stars" dir="ltr"><button type="button" aria-label="1 نجوم">★</button><button type="button" aria-label="2 نجوم">★</button><button type="button" aria-label="3 نجوم">★</button><button type="button" aria-label="4 نجوم">★</button><button type="button" aria-label="5 نجوم">★</button></div></div><div class="cw-s3" hidden><p class="cw-msg3">أضف تعليقًا قصيرًا (اختياري)</p><textarea class="cw-text" maxlength="300" rows="3" placeholder="كيف كانت تجربتك؟ بدون روابط أو أرقام تواصل"></textarea><input class="cw-name" type="text" maxlength="30" placeholder="اسمك (اختياري)"><p class="cw-note">تُنشر التجارب المرسلة باسم «تجربة أرسلها مستخدم»، وتُخفى الأسماء والبيانات الشخصية، وننشر حالات عدم ظهور القسائم كما ننشر النجاحات. التعليقات هنا تُراجع قبل النشر ولا تظهر إلا بعد الموافقة.</p><div class="cw-row"><button type="button" class="cw-send">إرسال التعليق</button><button type="button" class="cw-cskip">تخطّي</button></div></div><p class="cw-msg" hidden role="status"></p><p class="cw-count" hidden></p><p class="cw-summary" hidden></p><div class="cw-comments" hidden><h3>تعليقات الزوار</h3><ul></ul></div></div></div>
 <script id="cw-rate-js">
 (function(){
-var API='https://codewafra-ratings.abdalaziz-a-aliii.workers.dev',KEY='cw_rate_done',box=document.getElementById('cw-rate');if(!box)return;
+var API='https://codewafra-ratings.abdalaziz-a-aliii.workers.dev',KEY='cw_rate_done',CKEY='cw_comment_done',box=document.getElementById('cw-rate');if(!box)return;
 var wrap=document.getElementById('cw-rate-section');if(wrap&&wrap.hasAttribute('hidden')&&/[?&]cwrate=preview/.test(location.search))wrap.removeAttribute('hidden');
 var $=function(s){return box.querySelector(s)};
-var step1=$('.cw-s1'),step2=$('.cw-s2'),msg=$('.cw-msg'),avg=$('.cw-avg'),stars=$('.cw-stars');
-var L={thanks:'شكرًا لك، سجّلنا رأيك.',already:'سجّلنا رأيك من قبل، شكرًا.',err:'تعذّر الإرسال الآن. حاول لاحقًا.',avg:'متوسط تقييم الزوار',of:'من 5',cnt:'تقييمًا'};
-function showAvg(s){if(s&&s.show&&s.count>=20){avg.textContent=L.avg+': '+s.avg+' '+L.of+' ('+s.count+' '+L.cnt+')';avg.hidden=false}}
-function done(t,s){step1.hidden=true;step2.hidden=true;msg.textContent=t;msg.hidden=false;showAvg(s)}
-function send(body){
-  try{localStorage.setItem(KEY,'1')}catch(e){}
-  fetch(API+'/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-   .then(function(r){return r.json()}).then(function(d){done(d.already?L.already:L.thanks,d)})
-   .catch(function(){try{localStorage.removeItem(KEY)}catch(e){}done(L.err)});
+var step1=$('.cw-s1'),step2=$('.cw-s2'),step3=$('.cw-s3'),msg=$('.cw-msg'),cntEl=$('.cw-count'),sumEl=$('.cw-summary'),stars=$('.cw-stars'),ta=$('.cw-text'),nm=$('.cw-name'),clist=$('.cw-comments'),cul=$('.cw-comments ul');
+var L={"thanks": "شكرًا لك، سجّلنا رأيك.", "already": "سجّلنا رأيك من قبل، شكرًا.", "err": "تعذّر الإرسال الآن. حاول لاحقًا.", "avg": "متوسط تقييم الزوار", "of": "من 5", "cnt": "تقييمًا", "voted": "تم تسجيل تقييمك، شكرًا.", "pending": "شكرًا، سيظهر تعليقك بعد المراجعة.", "calready": "سجّلنا تعليقك من قبل، شكرًا.", "ctext": "اكتب تعليقًا بدون روابط.", "clong": "التعليق أطول من 300 حرف.", "guest": "زائر", "listhead": "تعليقات الزوار", "honest": "رأي الزوار، وليس توثيقًا رسميًا", "r1": "تقييم واحد", "r2": "تقييمان", "rmany": "تقييمات", "r11": "تقييمًا", "yespct": "أجابوا بـ«نعم»","lang":"ar"};
+function countText(n){
+  if(L.lang==='ar'){ if(n===1) return L.r1; if(n===2) return L.r2; return n+' '+((n>=3&&n<=10)?L.rmany:L.r11); }
+  return n===1? L.r1 : n+' '+L.rmany;
+}
+function showStats(s){
+  if(!s) return;
+  if(s.count>=1){cntEl.textContent=countText(s.count)+' · '+L.honest;cntEl.hidden=false;}
+  if(s.show&&s.count>=5){sumEl.textContent=L.avg+': '+s.avg+' '+L.of+' · '+s.pct+'% '+L.yespct;sumEl.hidden=false;}
+}
+function say(t){msg.textContent=t;msg.hidden=false}
+function done(t,s){step1.hidden=true;step2.hidden=true;step3.hidden=true;say(t);showStats(s)}
+function renderComments(items){
+  if(!items||!items.length){clist.hidden=true;return}
+  cul.textContent='';
+  items.forEach(function(c){
+    var li=document.createElement('li');
+    var m=document.createElement('p');m.className='cw-cmeta';
+    var n=document.createElement('span');n.className='cw-cname';n.textContent=c.name||L.guest;
+    var st=document.createElement('span');st.className='cw-cstars';st.textContent='★★★★★'.slice(0,c.stars)+'☆☆☆☆☆'.slice(0,5-c.stars);
+    st.setAttribute('aria-label',c.stars+' '+L.of);
+    var d=document.createElement('span');d.textContent=c.date;
+    m.appendChild(n);m.appendChild(st);m.appendChild(d);
+    var p=document.createElement('p');p.className='cw-ctext';p.textContent=c.text;
+    li.appendChild(m);li.appendChild(p);cul.appendChild(li);
+  });
+  clist.hidden=false;
+}
+function loadComments(){fetch(API+'/comments').then(function(r){return r.json()}).then(function(d){renderComments(d.items)}).catch(function(){})}
+function post(path,body){
+  return fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
 }
 var voted=false;try{voted=localStorage.getItem(KEY)==='1'}catch(e){}
 if(voted){done(L.already)}
-fetch(API+'/stats').then(function(r){return r.json()}).then(showAvg).catch(function(){});
+fetch(API+'/stats').then(function(r){return r.json()}).then(showStats).catch(function(){});
+loadComments();
 $('.cw-yes').addEventListener('click',function(){step1.hidden=true;step2.hidden=false});
-$('.cw-no').addEventListener('click',function(){send({used:false})});
+$('.cw-no').addEventListener('click',function(){
+  try{localStorage.setItem(KEY,'1')}catch(e){}
+  post('/vote',{used:false}).then(function(d){done(d.already?L.already:L.thanks,d)}).catch(function(){try{localStorage.removeItem(KEY)}catch(e){}done(L.err)});
+});
+var chosen=0;
 var bs=stars.querySelectorAll('button');
 bs.forEach(function(b,i){
   b.addEventListener('mouseenter',function(){bs.forEach(function(x,j){x.classList.toggle('on',j<=i)})});
   b.addEventListener('focus',function(){bs.forEach(function(x,j){x.classList.toggle('on',j<=i)})});
-  b.addEventListener('click',function(){send({used:true,stars:i+1})});
+  b.addEventListener('click',function(){
+    chosen=i+1;
+    try{localStorage.setItem(KEY,'1')}catch(e){}
+    post('/vote',{used:true,stars:chosen}).then(function(d){
+      if(d.already){done(L.already,d);return}
+      showStats(d);step2.hidden=true;step3.hidden=false;say(L.voted);
+    }).catch(function(){try{localStorage.removeItem(KEY)}catch(e){}done(L.err)});
+  });
 });
 stars.addEventListener('mouseleave',function(){bs.forEach(function(x){x.classList.remove('on')})});
+$('.cw-cskip').addEventListener('click',function(){step3.hidden=true;say(L.voted)});
+$('.cw-send').addEventListener('click',function(){
+  var txt=(ta.value||'').trim(),name=(nm.value||'').trim();
+  if(txt.length>300){say(L.clong);return}
+  if(!txt){say(L.ctext);return}
+  post('/comment',{stars:chosen,name:name,text:txt}).then(function(d){
+    step3.hidden=true;
+    if(d.ok){try{localStorage.setItem(CKEY,'1')}catch(e){}say(L.pending)}
+    else if(d.already){say(L.calready)}
+    else if(d.error==='link'||d.error==='text'){step3.hidden=false;say(L.ctext)}
+    else if(d.error==='long'){step3.hidden=false;say(L.clong)}
+    else {say(L.err)}
+  }).catch(function(){say(L.err)});
+});
 })();
 </script>
-    </div>
-  </section>
-
-  <section class="section" id="share-test">
-    <div class="container">
-      <h2>شارك تجربتك مع الرمز</h2>
-
-      <p>
-        إذا جربت الرمز S4T32 في بلدك، تساعدنا تجربتك على توثيق أين تظهر القسائم وأين لا تظهر.
-        قبل النشر نحتاج: البلد، والتاريخ، وهل حسابك جديد أم قديم، وشروط القسيمة الظاهرة،
-        ولقطة للسلة قبل الخصم وبعده إن أمكن، مع إخفاء الاسم والعنوان وبيانات الدفع وإذنك بالنشر.
-      </p>
-
-      <p>
-        تُنشر التجارب المرسلة باسم «تجربة أرسلها مستخدم» وتبقى منفصلة عن التسجيلات المنشورة،
-        وننشر حالات عدم ظهور القسائم كما ننشر النجاحات.
-      </p>
-
-      <div class="code-actions">
-        <a class="button button-secondary" href="/contact/">راسلنا لإرسال تجربتك</a>
-      </div>
+    
 
       <p class="related-links">
         صفحات ذات صلة:
@@ -278,6 +325,8 @@ stars.addEventListener('mouseleave',function(){bs.forEach(function(x){x.classLis
       </p>
     </div>
   </section>
+
+  
 
 </main>
 
