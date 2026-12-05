@@ -245,7 +245,7 @@
 .cw-rate .cw-msg{margin:10px 0 0;font-size:16px}
 .cw-rate .cw-avg{margin:14px 0 0;font-size:15px;color:#e6e6e6}
 .cw-rate .cw-s3{text-align:start;margin-top:6px}
-.cw-rate .cw-s3 textarea,.cw-rate .cw-s3 input{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;padding:10px 12px;margin:8px 0;border-radius:12px;border:1px solid var(--line,#303030);background:#0d0d0d;color:var(--text,#f5f5f5)}
+.cw-rate .cw-s3 textarea,.cw-rate .cw-s3 input,.cw-rate .cw-s3 select{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;padding:10px 12px;margin:8px 0;border-radius:12px;border:1px solid var(--line,#303030);background:#0d0d0d;color:var(--text,#f5f5f5)}
 .cw-rate .cw-s3 textarea{min-height:84px;resize:vertical}
 .cw-rate .cw-note{font-size:13px;color:#a9a9a9;margin:2px 0 8px}
 .cw-rate .cw-s3 .cw-row{justify-content:flex-start}
@@ -265,7 +265,7 @@
 .cw-rate [hidden]{display:none}
 #cw-rate-section[hidden]{display:none!important}
 </style>
-<div class="cw-rate-wrap" id="cw-rate-section"><div class="cw-rate" id="cw-rate" dir="rtl" lang="ar" role="group" aria-label="تقييم الزوار"><h2>هل استخدمت الرمز؟</h2><p class="cw-sub">رأي الزوار، وليس توثيقًا رسميًا</p><div class="cw-s1"><div class="cw-row"><button type="button" class="cw-yes">نعم</button><button type="button" class="cw-no">لا</button></div></div><div class="cw-s2" hidden><p class="cw-msg2">كيف كانت تجربتك؟</p><div class="cw-row cw-stars" dir="ltr"><button type="button" aria-label="1 نجوم">★</button><button type="button" aria-label="2 نجوم">★</button><button type="button" aria-label="3 نجوم">★</button><button type="button" aria-label="4 نجوم">★</button><button type="button" aria-label="5 نجوم">★</button></div></div><div class="cw-s3" hidden><p class="cw-msg3">أضف تعليقًا قصيرًا (اختياري)</p><textarea class="cw-text" maxlength="300" rows="3" placeholder="كيف كانت تجربتك؟ بدون روابط أو أرقام تواصل"></textarea><input class="cw-name" type="text" maxlength="30" placeholder="اسمك (اختياري)"><p class="cw-note">تُنشر التجارب المرسلة باسم «تجربة أرسلها مستخدم»، وتُخفى الأسماء والبيانات الشخصية، وننشر حالات عدم ظهور القسائم كما ننشر النجاحات. التعليقات هنا تُراجع قبل النشر ولا تظهر إلا بعد الموافقة.</p><div class="cw-row"><button type="button" class="cw-send">إرسال التعليق</button><button type="button" class="cw-cskip">تخطّي</button></div></div><p class="cw-msg" hidden role="status"></p><p class="cw-count" hidden></p><p class="cw-summary" hidden></p><div class="cw-comments" hidden><h3>تعليقات الزوار</h3><ul></ul></div></div></div>
+<div class="cw-rate-wrap" id="cw-rate-section"><div class="cw-rate" id="cw-rate" dir="rtl" lang="ar" role="group" aria-label="تقييم الزوار"><h2>هل استخدمت الرمز؟</h2><p class="cw-sub">رأي الزوار، وليس توثيقًا رسميًا</p><div class="cw-s1"><div class="cw-row"><button type="button" class="cw-yes">نعم</button><button type="button" class="cw-no">لا</button></div></div><div class="cw-s2" hidden><p class="cw-msg2">كيف كانت تجربتك؟</p><div class="cw-row cw-stars" dir="ltr"><button type="button" aria-label="1 نجوم">★</button><button type="button" aria-label="2 نجوم">★</button><button type="button" aria-label="3 نجوم">★</button><button type="button" aria-label="4 نجوم">★</button><button type="button" aria-label="5 نجوم">★</button></div></div><div class="cw-s3" hidden><p class="cw-msg3">أضف تعليقًا قصيرًا (اختياري)</p><textarea class="cw-text" maxlength="300" rows="3" placeholder="كيف كانت تجربتك؟ بدون روابط أو أرقام تواصل"></textarea><input class="cw-name" type="text" maxlength="30" placeholder="اسمك (اختياري)"><p class="cw-note">تُنشر التجارب المرسلة باسم «تجربة أرسلها مستخدم»، وتُخفى الأسماء والبيانات الشخصية، وننشر حالات عدم ظهور القسائم كما ننشر النجاحات. التعليقات هنا تُراجع قبل النشر ولا تظهر إلا بعد الموافقة.</p><div class="cw-row cw-fields"><select class="cw-country"><option value="">البلد (اختياري)</option><option value="sa">السعودية</option><option value="uk">بريطانيا</option><option value="kw">الكويت</option><option value="ca">كندا</option><option value="mo">ماكاو (الصين)</option><option value="ae">الإمارات</option><option value="us">أمريكا</option><option value="other">بلد آخر</option></select><select class="cw-acctype"><option value="">نوع الحساب (اختياري)</option><option value="new">حساب جديد</option><option value="returning">حساب قديم</option></select></div><div class="cw-row"><button type="button" class="cw-send">إرسال التعليق</button><button type="button" class="cw-cskip">تخطّي</button></div></div><p class="cw-msg" hidden role="status"></p><p class="cw-count" hidden></p><p class="cw-summary" hidden></p><div class="cw-comments" hidden><h3>تعليقات الزوار</h3><ul></ul></div></div></div>
 <script id="cw-rate-js">
 (function(){
 var API='https://codewafra-ratings.abdalaziz-a-aliii.workers.dev',KEY='cw_rate_done',CKEY='cw_comment_done',box=document.getElementById('cw-rate');if(!box)return;
@@ -295,6 +295,7 @@ function renderComments(items){
     st.setAttribute('aria-label',c.stars+' '+L.of);
     var d=document.createElement('span');d.textContent=c.date;
     m.appendChild(n);m.appendChild(st);m.appendChild(d);
+    var CM={sa:'السعودية',uk:'بريطانيا',kw:'الكويت',ca:'كندا',mo:'ماكاو (الصين)',ae:'الإمارات',us:'أمريكا',other:'بلد آخر'},AM={new:'حساب جديد',returning:'حساب قديم'};if(c.country||c.acctype){var e=document.createElement('span');e.textContent=[CM[c.country]||'',AM[c.acctype]||''].filter(Boolean).join(' · ');if(e.textContent)m.appendChild(e);}
     var p=document.createElement('p');p.className='cw-ctext';p.setAttribute('dir','auto');p.textContent=c.text;
     li.appendChild(m);li.appendChild(p);cul.appendChild(li);
   });
@@ -333,7 +334,7 @@ $('.cw-send').addEventListener('click',function(){
   var txt=(ta.value||'').trim(),name=(nm.value||'').trim();
   if(txt.length>300){say(L.clong);return}
   if(!txt){say(L.ctext);return}
-  post('/comment',{stars:chosen,name:name,text:txt}).then(function(d){
+  post('/comment',{stars:chosen,name:name,text:txt,country:(document.querySelector('.cw-country')||{value:''}).value,acctype:(document.querySelector('.cw-acctype')||{value:''}).value}).then(function(d){
     step3.hidden=true;
     if(d.ok){try{localStorage.setItem(CKEY,'1')}catch(e){}say(L.pending)}
     else if(d.already){say(L.calready)}
