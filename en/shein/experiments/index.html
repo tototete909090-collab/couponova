@@ -404,7 +404,7 @@ function renderComments(items){
     st.setAttribute('aria-label',c.stars+' '+L.of);
     var d=document.createElement('span');d.textContent=c.date;
     m.appendChild(n);m.appendChild(st);m.appendChild(d);
-    var p=document.createElement('p');p.className='cw-ctext';p.textContent=c.text;
+    var p=document.createElement('p');p.className='cw-ctext';p.setAttribute('dir','auto');p.textContent=c.text;
     li.appendChild(m);li.appendChild(p);cul.appendChild(li);
   });
   clist.hidden=false;
