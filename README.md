@@ -43,4 +43,4 @@ The site's owner, [@tototete909090-collab](https://github.com/tototete909090-col
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The coupon data and page copy are part of this repository.
+The source code in this repository is MIT licensed, see [LICENSE](LICENSE). The site content is not covered by that licence: the Arabic and English page copy, the coupon data in `data/coupons.json`, and the videos and images under `assets/evidence` remain the owner's and are not licensed for reuse.
