@@ -6,7 +6,7 @@
 
 الموقع: **https://codewafra.com** (العربية على `/` والإنجليزية على `/en/`).
 
-![الصفحة الرئيسية لكود وفرة بالعربية](assets/readme/codewafra-home-ar.png)
+![الصفحة الرئيسية لكود وفرة بالعربية](https://github.com/user-attachments/assets/4e37f1a2-4110-44a2-8b84-33325e98c089)
 
 ## ما هذا المستودع
 
