@@ -6,7 +6,7 @@
 
 Live site: **https://codewafra.com** (Arabic at `/`, English at `/en/`).
 
-![Code Wafra homepage, Arabic](assets/readme/codewafra-home-ar.png)
+![Code Wafra homepage, Arabic](https://github.com/user-attachments/assets/4e37f1a2-4110-44a2-8b84-33325e98c089)
 
 ## What this repository is
 
