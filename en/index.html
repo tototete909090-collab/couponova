@@ -130,7 +130,13 @@
   ]
 }
   </script>
-<style>.term-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}.term-guide>div{border:1px solid #444;border-radius:12px;padding:22px}.term-guide h3{font-size:21px;line-height:1.5;margin:0 0 12px}.term-guide h3 span{white-space:nowrap;color:#ffd700}.term-guide p{margin:0}@media(max-width:680px){.term-guide{grid-template-columns:1fr;gap:16px}.term-guide>div{padding:18px}}@media(max-width:360px){.term-guide h3{font-size:17px}}</style>  <script src="/assets/consent.js" defer></script>
+<style>.term-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}.term-guide>div{border:1px solid #444;border-radius:12px;padding:22px}.term-guide h3{font-size:21px;line-height:1.5;margin:0 0 12px}.term-guide h3 span{white-space:nowrap;color:#ffd700}.term-guide p{margin:0}@media(max-width:680px){.term-guide{grid-template-columns:1fr;gap:16px}.term-guide>div{padding:18px}}@media(max-width:360px){.term-guide h3{font-size:17px}}    .code-row-pill { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .code-pill-url { display: inline-block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      background: transparent; color: var(--gold-bright); border-color: var(--gold-deep); text-decoration: none;
+      font-size: 13px; letter-spacing: 0; padding: 9px 16px; }
+    .code-pill-url:hover, .code-pill-url:focus-visible { background: rgba(212,175,55,.12); }
+    .code-pill-copy { font-size: 14px; letter-spacing: 0; padding: 9px 16px; }
+  </style>  <script src="/assets/consent.js" defer></script>
   <style>
     .codes-hub { padding-top: 34px; }
     .codes-hub .codes-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; margin-bottom: 6px; }
@@ -225,10 +231,22 @@
 <div class="code-row"><div class="code-row-main"><strong>SHEIN</strong><span>Existing user code - also typed into the search bar</span></div><button class="code-pill" type="button" data-copy="8YPD64H" aria-label="Copy code 8YPD64H">8YPD64H</button></div>
 <div class="code-row"><div class="code-row-main"><strong>Temu</strong><span>Site owner's referral code - try it in the Temu app and confirm the offer before you pay</span></div><button class="code-pill" type="button" data-copy="rfb557552" aria-label="Copy code rfb557552">rfb557552</button></div>
 <div class="code-row"><div class="code-row-main"><strong>iHerb</strong><span>Referral code - entered in the cart at the apply promo code field</span></div><button class="code-pill" type="button" data-copy="MJA7369" aria-label="Copy code MJA7369">MJA7369</button></div>
-<div class="code-row"><div class="code-row-main"><strong>AliExpress</strong><span>Global marketplace - coupons appear on the item page and in the cart</span></div><a class="code-pill code-pill-link" href="https://s.click.aliexpress.com/e/_c3xzgmmZ" target="_blank" rel="nofollow sponsored noopener">Visit AliExpress</a></div>
-<div class="codes-steps"><div><b>1</b>Tap the code to copy it</div><div><b>2</b>Open the store app or checkout</div><div><b>3</b>Paste it and confirm the discount before you pay</div></div>
+<div class="code-row"><div class="code-row-main"><strong>AliExpress</strong><span>Global marketplace - the link opens the site through our affiliate tracking</span></div><div class="code-row-pill"><a class="code-pill code-pill-url" href="https://s.click.aliexpress.com/e/_c3xzgmmZ" target="_blank" rel="nofollow sponsored noopener">s.click.aliexpress.com/e/_c3xzgmmZ</a><button class="code-pill code-pill-copy" type="button" data-copy-url="https://s.click.aliexpress.com/e/_c3xzgmmZ" aria-label="Copy AliExpress link">Copy link</button><span class="codes-copy-note" style="font-size:12px;opacity:0"></span></div></div>
 <p class="codes-note">Disclosure: Code Wafra may earn a commission when store links in this section are used, under the affiliate program terms, at no extra cost to you. We do not publish a code we have not verified.</p>
-</div></section>
+</div><script>
+(function(){
+  var ar = document.documentElement.lang === 'ar';
+  document.querySelectorAll('[data-copy-url]').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      var url = btn.getAttribute('data-copy-url');
+      try { await navigator.clipboard.writeText(url); }
+      catch(e){ var t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+      var note = btn.parentNode.querySelector('.codes-copy-note');
+      if(note){ note.textContent = ar ? 'تم نسخ الرابط' : 'Link copied'; note.style.opacity = '1'; }
+    });
+  });
+})();
+</script></section>
 
 <style id="cw-rate-css">
 .cw-rate{max-width:640px;margin:28px auto;padding:22px 24px;background:var(--surface,#111);border:1px solid var(--line,#303030);border-radius:var(--radius,18px);text-align:center;font-family:'Cairo',system-ui,sans-serif;color:var(--text,#f5f5f5)}
