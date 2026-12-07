@@ -11,7 +11,7 @@
 - [الجمعة السوداء 2026 في شي ان](https://codewafra.com/shein/black-friday/)
 - [سجل التجارب الموثقة](https://codewafra.com/shein/experiments/)
 - [كود المستخدم العائد SHEIN 8YPD64H](https://codewafra.com/shein/) — الرمز الذي قدّمه مالك الموقع للمستخدم العائد، يُكتب في تطبيق شي ان ثم تُتصفَّح الحملة أو القسم الذي يظهر بعد البحث؛ لا يوجد لدينا تسجيل يوثقه ولا نؤكد نسبة خصم.
-- [كود خصم ايهرب MJA7369](https://codewafra.com/iherb/) — رمز إحالة يُدخل في صفحة الدفع، وما يجب التحقق منه قبل الدفع، وما لا نؤكده عن قيمته وشروطه.
+- [كود خصم ايهرب MJA7369](https://codewafra.com/iherb/) — رمز إحالة يُدخل في سلة المشتريات عند خانة «Apply promo code»، وما يجب التحقق منه قبل الدفع، وما لا نؤكده عن قيمته وشروطه.
 - [كود خصم تيمو rfb557552](https://codewafra.com/temu/) — الفرق بين رمز الإحالة ورمز الخصم، وأين يُجرَّب، وما يُتحقق منه قبل الدفع.
 
 ## صفحات الدول (العربية)
@@ -41,12 +41,12 @@
 - [Canada](https://codewafra.com/en/shein/canada/) — the Canada recording in CAD and how to check your own coupons.
 - [United States](https://codewafra.com/en/shein/usa/) — how to try S4T32 on the US store and what to verify.
 - [United Kingdom](https://codewafra.com/en/shein/uk/) — the UK recording in GBP and what to check before paying.
-- [iHerb discount code MJA7369](https://codewafra.com/en/iherb/) — the referral code, where it goes on the payment page, and what we do not confirm about it.
+- [iHerb discount code MJA7369](https://codewafra.com/en/iherb/) — the referral code, where it goes in the cart at the 'Apply promo code' field, and what we do not confirm about it.
 - [Temu discount code rfb557552](https://codewafra.com/en/temu/) — a referral code rather than a checkout code, where to try it, and what to check before paying.
 
 ## رمز إحالة ايهرب (iHerb)
 
-- الرمز MJA7369 يُدخل في خانة رمز الإحالة أو المكافآت في صفحة الدفع داخل موقع أو تطبيق ايهرب.
+- الرمز MJA7369 يُدخل في سلة المشتريات عند خانة «Apply promo code» داخل موقع أو تطبيق ايهرب، لا في صفحة الدفع.
 - القسم موجود في الصفحة الرئيسية العربية وقسم مقابل في الصفحة الإنجليزية.
 - إفصاح: قد يحصل الموقع على عمولة أو مكافآت إحالة عند استخدام الرمز وفق شروط برنامج المكافآت في ايهرب، دون أي تكلفة إضافية على المستخدم.
 - لا نؤكد نسبة خصم محددة لهذا الرمز، وقيمة الخصم وشروط الأهلية يحددهما ايهرب.
