@@ -1,0 +1,52 @@
+name: audit-fix-28
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix28.yml
+          cat > /tmp/cfg.json <<'JSON'
+          {"files":["index.html","en/index.html"],"keep":["اي هيرب","iHerb"]}
+          JSON
+          cat > /tmp/patch.py <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          cfg = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          KEEP = cfg['keep']
+          for path in cfg['files']:
+              f = Path(path)
+              s = f.read_text(encoding='utf-8')
+              start = s.find('id="store-guides"')
+              assert start > 0, path
+              end = s.find('</section>', start)
+              sec = s[start:end]
+              removed = []
+              def fix(m):
+                  block = m.group(0)
+                  name = re.search(r'class="store-name"[^>]*>(.*?)</a>', block, re.S)
+                  label = re.sub(r'<[^>]+>', '', name.group(1)).strip() if name else ''
+                  if 'store-btn-copy' in block and not any(k in label for k in KEEP):
+                      new = re.sub(r'<a class="store-btn store-btn-link"[^>]*>.*?</a>', '', block, flags=re.S)
+                      if new != block:
+                          removed.append(label)
+                          return new
+                  return block
+              sec2 = re.sub(r'<div class="store-item">.*?</div></div>', fix, sec, flags=re.S)
+              s = s[:start] + sec2 + s[end:]
+              f.write_text(s, encoding='utf-8')
+              print(path, 'removed from', removed)
+          PY
+          python3 /tmp/patch.py /tmp/cfg.json
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 28: one button per store row, code rows copy only' || true
+          git push || (git pull --rebase --autostash && git push)
