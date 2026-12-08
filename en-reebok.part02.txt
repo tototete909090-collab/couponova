@@ -1,0 +1,40 @@
+adius: 14px; background: #f2c94c; color: #111; text-decoration: none;
+      font-size: clamp(1.15rem, 3.4vw, 1.55rem); font-weight: 900; line-height: 1.5;
+      box-shadow: 0 8px 24px rgba(242,201,76,.18); }
+    .offer-link:hover { opacity: .92; }
+    .offer-hint { margin: 16px auto 0; max-width: 560px; color: #d8d8d8; font-size: .92rem; line-height: 1.8; }
+    .offer-note { margin: 10px auto 0; max-width: 560px; color: #aaa; font-size: .85rem; }
+
+  </style>
+  <link rel="alternate" hreflang="ar" href="https://codewafra.com/reebok/">
+  <link rel="alternate" hreflang="en" href="https://codewafra.com/en/reebok/">
+  <link rel="alternate" hreflang="x-default" href="https://codewafra.com/reebok/">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container navbar">
+    <a class="logo" href="/en/" aria-label="Code Wafra - home">
+      <span class="logo-mark" aria-hidden="true">C</span>
+      Code Wafra
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/en/">Home</a>
+      <a href="/en/shein/">SHEIN details</a>
+      <a href="/en/shein/how-to-use/">How to use</a>
+      <a href="/en/iherb/">iHerb details</a>
+      <a class="language-link" href="https://codewafra.com/reebok/" lang="ar">العربية</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Buying guide</p>
+    <h1>Reebok discount code</h1>
+    <p class="lead">We have no verified Reebok discount code. The link below opens the official store and keeps the best price available on it. This page explains what to check before you pay.</p>
+    <div class="offer-card">
+      <p class="offer-label">The link applies the best available price now</p>
+      <a class="offer-link" href="https://ficca2021.com/g/c03arsuvru1988290c24f3199c6ed1/" target="_blank" rel="nofollow sponsored noopener">Tap the link to activate the discount</a>
+      <p class="offer-hint">There is no verified Reebok discount code. The link opens the official Reebok store through our affiliate programme, and the final price is whatever the store shows in your country.</p>
+      <p class="offer-note">This is a tracking link from the Admitad network. We may earn a commission on a purchase, at no extra cos
