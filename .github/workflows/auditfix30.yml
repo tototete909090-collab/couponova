@@ -1,0 +1,31 @@
+name: audit-fix-30
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix30.yml
+          cat > /tmp/patch.py <<'PY'
+          import re
+          from pathlib import Path
+          for path in ['index.html', 'en/index.html']:
+              f = Path(path)
+              s = f.read_text(encoding='utf-8')
+              s2, n = re.subn(r'rel="rel="([^"]*)""', lambda m: 'rel="' + m.group(1) + '"', s)
+              f.write_text(s2, encoding='utf-8')
+              print(path, 'fixed', n)
+          PY
+          python3 /tmp/patch.py
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 30: fix duplicated rel attribute on store list links' || true
+          git push || (git pull --rebase --autostash && git push)
