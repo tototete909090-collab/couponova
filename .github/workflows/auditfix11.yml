@@ -1,0 +1,55 @@
+name: audit-fix-11
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix11.yml
+          python3 - <<'PY'
+          import re,json
+          from pathlib import Path
+          def block(s):
+              m=re.search(r'<section[^>]*id="faq"[^>]*>',s)
+              if m:
+                  e=s.find('</section>',m.start()); return s[m.start():e]
+              i=s.find('<div class="faq-list">'); d=0
+              for mm in re.finditer(r'<div\b|</div>',s[i:]):
+                  d+= 1 if mm.group(0)=='<div' else -1
+                  if d==0: return s[i:i+mm.end()]
+              return ''
+          P=['index.html','en/shein/index.html','en/shein/how-to-use/index.html','en/shein/new-user-code/index.html']
+          for p in P:
+              f=Path(p); s=f.read_text(encoding='utf-8')
+              b=block(s)
+              pairs=re.findall(r'<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>',b,re.S)
+              assert len(pairs)>=3, (p,len(pairs))
+              items=[]
+              for q,rest in pairs:
+                  q=re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',q)).strip()
+                  a=' '.join(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x)).strip() for x in re.findall(r'<p[^>]*>(.*?)</p>',rest,re.S))
+                  a=re.sub(r'\s+',' ',a).strip()
+                  assert q and a, p
+                  items.append('        {\n          "@type": "Question",\n          "name": '+json.dumps(q,ensure_ascii=False)+',\n          "acceptedAnswer": {\n            "@type": "Answer",\n            "text": '+json.dumps(a,ensure_ascii=False)+'\n          }\n        }')
+              new='"mainEntity": [\n'+',\n'.join(items)+'\n      ]'
+              j=s.find('"FAQPage"'); k=s.find('"mainEntity": [',j); dep=0
+              for mm in re.finditer(r'\[|\]',s[k+14:]):
+                  dep+= 1 if mm.group(0)=='[' else -1
+                  if dep==0: k2=k+14+mm.end(); break
+              s=s[:k]+new+s[k2:]
+              f.write_text(s,encoding='utf-8')
+              print(p,'questions',len(items))
+          print('OK')
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "audit-fix 11: FAQ schema regenerated from visible questions" || true
+          git push || (git pull --rebase --autostash && git push)
