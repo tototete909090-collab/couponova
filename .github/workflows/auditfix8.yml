@@ -20,23 +20,24 @@ jobs:
 
           c=rd('assets/site.css')
           assert '.site-footer a' not in c
-          add = """
-/* tap targets on small screens: links and disclosures at least 40px tall */
-.site-footer a {
-  display: inline-block;
-  padding: 11px 0;
-}
-
-details > summary {
-  padding: 11px 0;
-}
-
-.text-link,
-.shein-video-link {
-  padding: 6px 0;
-}
-"""
-          if not c.endswith('\n'): c += '\n'
+          add = "\n".join([
+          "",
+          "/* tap targets on small screens: links and disclosures at least 40px tall */",
+          ".site-footer a {",
+          "  display: inline-block;",
+          "  padding: 11px 0;",
+          "}",
+          "",
+          "details > summary {",
+          "  padding: 11px 0;",
+          "}",
+          "",
+          ".text-link,",
+          ".shein-video-link {",
+          "  padding: 6px 0;",
+          "}",
+          ""])
+          if not c.endswith("\n"): c += "\n"
           wr('assets/site.css', c + add)
 
           f='shein/black-friday/index.html'
