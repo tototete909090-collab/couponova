@@ -898,3 +898,33 @@ details > summary {
 @media (max-width: 640px) {
   section[id], main[id] { scroll-margin-top: 260px; }
 }
+
+@media (max-width: 640px) {
+  .site-header .navbar {
+    position: relative;
+    min-height: 0;
+    padding-block: 10px;
+    padding-inline-end: 104px;
+    gap: 8px;
+    align-items: center;
+  }
+  .site-header .logo { font-size: 19px; letter-spacing: -.5px; }
+  .site-header .logo-mark { width: 30px; height: 30px; margin-inline-end: 6px; border-radius: 9px; font-size: 15px; }
+  .site-header .nav-links {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 13px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .site-header .nav-links::-webkit-scrollbar { display: none; }
+  .site-header .nav-links a { flex: 0 0 auto; }
+  .site-header .nav-links .language-link { position: absolute; top: 10px; inset-inline-end: 0; margin: 0; padding: 7px 12px; }
+  section[id], main[id] { scroll-margin-top: 150px; }
+}
