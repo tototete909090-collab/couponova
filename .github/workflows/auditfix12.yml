@@ -1,0 +1,98 @@
+name: audit-fix-12
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix12.yml
+          python3 - <<'PY'
+          from pathlib import Path
+          P={
+          'shein':('https://www.shein.com/','S4T32'),
+          'temu':('https://www.temu.com/','rfb557552'),
+          'iherb':('https://www.iherb.com/','MJA7369'),
+          }
+          css=Path('assets/site.css').read_text(encoding='utf-8')
+          assert '.discount-cta-wrap' not in css
+          add="\n".join([
+          "",
+          "/* discount button with the code ready to copy */",
+          ".discount-cta-wrap {",
+          "  display: flex;",
+          "  flex-direction: column;",
+          "  align-items: center;",
+          "  gap: 8px;",
+          "  max-width: 420px;",
+          "  margin: 18px auto 0;",
+          "}",
+          ".discount-cta-wrap .discount-cta {",
+          "  margin: 0;",
+          "  width: 100%;",
+          "}",
+          ".discount-cta-code {",
+          "  display: flex;",
+          "  align-items: center;",
+          "  gap: 10px;",
+          "  margin: 0;",
+          "  font-size: .95rem;",
+          "  color: #f2c94c;",
+          "}",
+          ".discount-cta-code strong {",
+          "  font-size: 1.05rem;",
+          "  letter-spacing: .04em;",
+          "}",
+          "@media (max-width: 640px) {",
+          "  .discount-cta-wrap {",
+          "    position: fixed;",
+          "    inset-inline: 12px;",
+          "    bottom: 12px;",
+          "    z-index: 60;",
+          "    max-width: none;",
+          "    margin: 0;",
+          "    padding: 10px;",
+          "    border-radius: 16px;",
+          "    background: #14110a;",
+          "    box-shadow: 0 10px 26px rgba(0,0,0,.45);",
+          "  }",
+          "  body.has-cta-code {",
+          "    padding-bottom: 150px;",
+          "  }",
+          "}",
+          ""])
+          if not css.endswith("\n"): css += "\n"
+          Path('assets/site.css').write_text(css+add,encoding='utf-8')
+          print('css ok')
+          for p,(u,c) in P.items():
+              f=Path(p)/'index.html'
+              s=f.read_text(encoding='utf-8')
+              assert 'discount-cta' not in s, p
+              h=s.find('<h1'); e=s.find('</section>',h)
+              assert h>0 and e>h, p
+              blk=('\n<div class="discount-cta-wrap">\n'
+                   '<a class="discount-cta" href="%s" target="_blank" rel="noopener noreferrer">اضغط للاستفادة من الخصم</a>\n'
+                   '<p class="discount-cta-code">الكود: <strong>%s</strong> '
+                   '<button type="button" class="copy-code-button" data-code="%s">نسخ الكود</button></p>\n'
+                   '</div>\n')%(u,c,c)
+              s=s[:e+10]+blk+s[e+10:]
+              if '<body class="' in s:
+                  s=s.replace('<body class="','<body class="has-cta-code ',1)
+              else:
+                  s=s.replace('<body','<body class="has-cta-code"',1)
+              assert 'has-cta-code' in s, p
+              f.write_text(s,encoding='utf-8')
+              print('page',p)
+          print('OK')
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "audit-fix 12: discount button with copyable code on shein, temu, iherb" || true
+          git push || (git pull --rebase --autostash && git push)
