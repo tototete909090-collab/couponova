@@ -1,4 +1,4 @@
-# Code Wafra (كوبونافا)
+# Code Wafra 
 
 [العربية](README.ar.md) · English
 
