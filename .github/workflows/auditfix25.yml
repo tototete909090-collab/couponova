@@ -1,0 +1,37 @@
+name: audit-fix-25
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix25.yml
+          cat > /tmp/cfg.json <<'JSON'
+          {"path":"assets/site.css","guard":"scroll-margin-top: 260px","block":"\n@media (max-width: 640px) {\n  section[id], main[id] { scroll-margin-top: 260px; }\n}\n"}
+          JSON
+          cat > /tmp/patch.py <<'PY'
+          import json, sys
+          from pathlib import Path
+          cfg = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          f = Path(cfg['path'])
+          s = f.read_text(encoding='utf-8')
+          assert cfg['guard'] not in s, 'already present'
+          if not s.endswith('\n'):
+              s += '\n'
+          s += cfg['block']
+          f.write_text(s, encoding='utf-8')
+          print('appended', len(cfg['block']), 'chars to', cfg['path'])
+          PY
+          python3 /tmp/patch.py /tmp/cfg.json
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 25: mobile anchor offset clears the sticky header' || true
+          git push || (git pull --rebase --autostash && git push)
