@@ -1,0 +1,114 @@
+name: audit-fix-27a
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix27a.yml
+          cat > /tmp/cfg.json <<'JSON'
+          [{"page":"shein/code-not-working","title":"كود خصم شي ان لا يعمل عند الدفع: الأسباب والحل | كود وفرة","desc":"كود خصم شي ان لا يعمل عند الدفع: الفرق بين رمز البحث وخانة القسيمة، وأشهر أسباب عدم ظهور الخصم، وكيف تتحقق قبل إتمام الطلب.","q":[["كود خصم شي ان وين أكتبه بدل خانة الدفع؟","في شريط البحث داخل تطبيق شي ان. خانة الكود عند الدفع مخصصة لقسائم أخرى، وكتابة رمز البحث فيها لا تعطي النتيجة نفسها."],["هل أعيد الطلب إذا لم يتغيّر الإجمالي؟","لا. راجع أولاً الحد الأدنى وشروط القسيمة، وتأكد أنك على متجر البلد الصحيح، ثم أعد المحاولة. لا تكمل الدفع على أمل أن يُحسب الخصم لاحقًا."]],"links":[["/shein/how-to-use/","طريقة استخدام رمز شي ان"],["/shein/search-code-vs-coupon/","رمز البحث مقابل قسيمة الدفع"],["/shein/","كود خصم شي ان"]],"expect":7},{"page":"shein/usa","title":"كود خصم شي ان الولايات المتحدة: القسائم | كود وفرة","desc":"كود خصم شي ان في متجر الولايات المتحدة: كيف تجرب رمز البحث S4T32، وما يثبته التسجيل وما لا يثبته قبل الدفع.","q":[["كود خصم شي ان أمريكا وين أحطه؟","في خانة البحث داخل تطبيق شي ان وأنت على متجر الولايات المتحدة، لا في خانة الكود في السلة. راجع الإجمالي بعد البحث قبل الدفع."],["هل تظهر الأسعار بالدولار في متجر أمريكا؟","الأسعار تظهر بعملة المتجر الذي يفتحه حسابك، ومتجر الولايات المتحدة بالدولار. تأكد من المتجر والعملة في السلة قبل الدفع."]],"links":[["/shein/how-to-use/","طريقة استخدام رمز شي ان"],["/shein/new-user-code/","قسائم المستخدم الجديد"],["/shein/","كود خصم شي ان"]],"expect":6}]
+          JSON
+          cat > /tmp/patch.py <<'PY'
+          import re, json, sys
+          from pathlib import Path
+
+          def clean(x):
+              return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', x)).strip()
+
+          def div_end(s, start):
+              depth = 0
+              i = start
+              pat = re.compile(r'<div\b|</div>')
+              while True:
+                  m = pat.search(s, i)
+                  if not m:
+                      return -1
+                  if m.group(0) == '</div>':
+                      depth -= 1
+                      if depth == 0:
+                          return m.start()
+                  else:
+                      depth += 1
+                  i = m.end()
+
+          def patch(c):
+              f = Path(c['page']) / 'index.html'
+              s = f.read_text(encoding='utf-8')
+              s, n = re.subn(r'<title>[^<]*</title>', '<title>' + c['title'] + '</title>', s, 1)
+              assert n == 1, 'title anchor'
+              s, n = re.subn(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + c['desc'] + m.group(2), s, 1)
+              assert n == 1, 'desc anchor'
+              for a, _ in c['q']:
+                  assert a not in s, 'question already present: ' + a
+              add = ''.join('<details><summary>' + a + '</summary><p>' + b + '</p></details>\n        ' for a, b in c['q'])
+              rel = '<p class="small-text related-links">اقرأ أيضًا: ' + ' · '.join('<a class="text-link" href="' + u + '">' + v + '</a>' for u, v in c['links']) + '</p>\n      '
+              i = s.find('class="faq-list"')
+              if i > 0:
+                  open_at = s.rfind('<div', 0, i)
+                  e = div_end(s, open_at)
+                  assert e > 0, 'faq-list end not found'
+                  s = s[:e] + add + rel + s[e:]
+                  where = 'faq-list'
+              else:
+                  i = s.find('id="faq"')
+                  assert i > 0, 'no faq anchor'
+                  e = s.find('</section>', i)
+                  assert e > 0
+                  s = s[:e] + add + rel + s[e:]
+                  where = 'faq-section'
+              pairs = []
+              for blk in re.findall(r'<details[^>]*>(.*?)</details>', s, re.S):
+                  m1 = re.search(r'<summary[^>]*>(.*?)</summary>', blk, re.S)
+                  m2 = re.search(r'<p[^>]*>(.*?)</p>', blk, re.S)
+                  if m1 and m2 and clean(m1.group(1)).rstrip().endswith('\u061f'):
+                      pairs.append((clean(m1.group(1)), clean(m2.group(1))))
+              assert len(pairs) == c['expect'], 'visible question count ' + str(len(pairs))
+              items = []
+              for a, b in pairs:
+                  items.append({'@type': 'Question', 'name': a, 'acceptedAnswer': {'@type': 'Answer', 'text': b}})
+              done = False
+              out = s
+              for m in list(re.finditer(r'(<script type="application/ld\+json"[^>]*>)(.*?)(</script>)', s, re.S)):
+                  body = m.group(2)
+                  try:
+                      j = json.loads(body)
+                  except Exception:
+                      continue
+                  target = None
+                  if isinstance(j, dict) and j.get('@type') == 'FAQPage':
+                      target = j
+                  elif isinstance(j, dict) and isinstance(j.get('@graph'), list):
+                      for node in j['@graph']:
+                          if isinstance(node, dict) and node.get('@type') == 'FAQPage':
+                              target = node
+                  if target is None:
+                      continue
+                  target['mainEntity'] = items
+                  newbody = '\n' + json.dumps(j, ensure_ascii=False, indent=2) + '\n'
+                  out = out[:m.start(2)] + newbody + out[m.end(2):]
+                  done = True
+                  break
+              if not done:
+                  node = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': items}
+                  tag = '<script type="application/ld+json">\n' + json.dumps(node, ensure_ascii=False, indent=2) + '\n</script>\n'
+                  out = out.replace('</head>', tag + '</head>', 1)
+              f.write_text(out, encoding='utf-8')
+              print(c['page'], where, 'faq', len(pairs), 'title', len(c['title']), 'desc', len(c['desc']), 'schema', 'updated' if done else 'added')
+
+          for c in json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')):
+              patch(c)
+          PY
+          python3 /tmp/patch.py /tmp/cfg.json
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 27a: Arabic search titles, descriptions and FAQ on shein subpages' || true
+          git push || (git pull --rebase --autostash && git push)
