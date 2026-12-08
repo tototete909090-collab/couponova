@@ -1,0 +1,100 @@
+name: audit-fix-3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix3.yml
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          def rd(p): return Path(p).read_text(encoding='utf-8')
+          def wr(p,s): Path(p).write_text(s,encoding='utf-8'); print('wrote',p)
+
+          # ---------- index.html ----------
+          s=rd('index.html')
+          n=0
+          s,c=re.subn(r'ظهرت قسائم بنسبة 45%[^"]*',
+                      'ظهرت قسائم بنسبة 50% بسقف 40 ريالًا للطلبات فوق 79 ريالًا، و40% بسقف 80 ريالًا.', s, count=1)
+          n+=c
+          s,c=re.subn(r'منها 45% بسقف 40 ريالًا و40% بسقف 80 ريالًا\.',
+                      'منها 50% بسقف 40 ريالًا و40% بسقف 80 ريالًا.', s); n+=c
+          s,c=re.subn(r'قسائم متعددة بنسب 45% و40% و30% و20%،',
+                      'قسائم بنسب 50% و40%،', s); n+=c
+          s,c=re.subn(r'ظهرت قسائم بنسبة 45% بسقف 40 ريالًا،\s*و40% بسقف 80 ريالًا،\s*و30%[^<]*?و20% للطلبات التي تزيد على 499 ريالًا بسقف 200 ريال\.',
+                      'ظهرت قسائم بنسبة 50% بسقف 40 ريالًا للطلبات فوق 79 ريالًا، و40% بسقف 80 ريالًا دون حد أدنى مذكور في السجل.', s, flags=re.S); n+=c
+          s,c=re.subn(r'قسائم ظهرت في تجربة صاحب الموقع بتاريخ 18 نوفمبر 2026،',
+                      'قسائم ظهرت في شاشة الاستلام بتاريخ 17 نوفمبر 2026 وفي تجربة 5 ديسمبر 2026،', s); n+=c
+          ROWS=('<tr>\n              <td>50%</td>\n              <td>أكثر من 79 ريالًا</td>\n'
+                '              <td>40 ريالًا</td>\n              <td>مستخدم جديد فقط · منتجات مختارة</td>\n            </tr>\n\n'
+                '            <tr>\n              <td>40%</td>\n              <td>لم يُذكر حد أدنى في السجل</td>\n'
+                '              <td>80 ريالًا</td>\n              <td>مستخدم جديد فقط · منتجات مختارة</td>\n            </tr>')
+          def tb(m):
+              global n; n+=1
+              return m.group(1)+ROWS+m.group(3)
+          s,c=re.subn(r'(<table class="terms-table">.*?<tbody>)(.*?)(</tbody>)', lambda m: m.group(1)+ROWS+m.group(3), s, count=1, flags=re.S)
+          assert c==1, 'homepage tbody'
+          n+=1
+          wr('index.html',s); print('  homepage changes',n)
+
+          # ---------- shein/index.html coupon list ----------
+          s=rd('shein/index.html')
+          old=('<li>خصم 50% بحد أقصى 40 ر.س عند الطلب فوق 79 ر.س.</li>\n'
+               '            <li>خصم 45% بحد أقصى 40 ر.س.</li>\n'
+               '            <li>خصم 40% بحد أقصى 80 ر.س عند الطلب فوق 179 ر.س.</li>\n'
+               '            <li>خصم 30% بحد أقصى 100 ر.س عند الطلب فوق 299 ر.س.</li>\n'
+               '            <li>خصم 20% بحد أقصى 200 ر.س عند الطلب فوق 499 ر.س.</li>')
+          new=('<li>خصم 50% بحد أقصى 40 ر.س عند الطلب فوق 79 ر.س.</li>\n'
+               '            <li>خصم 40% بحد أقصى 80 ر.س، ولم يُذكر له حد أدنى في السجل.</li>')
+          assert s.count(old)==1, 'shein li block'
+          wr('shein/index.html', s.replace(old,new))
+
+          # ---------- shein/how-to-use ----------
+          s=rd('shein/how-to-use/index.html')
+          old='قسائم ظهرت في التجربة: 50% فوق 79 ريالًا بسقف 40 ريالًا،\n          و40% فوق 179 ريالًا بسقف 80 ريالًا؛ للمستخدم الجديد وعلى منتجات مختارة فقط.'
+          new='قسائم ظهرت في التجربة: 50% فوق 79 ريالًا بسقف 40 ريالًا،\n          و40% بسقف 80 ريالًا دون حد أدنى مذكور؛ للمستخدم الجديد وعلى منتجات مختارة فقط.'
+          assert s.count(old)==1, 'howto note'
+          wr('shein/how-to-use/index.html', s.replace(old,new))
+
+          # ---------- shein/new-user-code ----------
+          s=rd('shein/new-user-code/index.html')
+          assert s.count('أكثر من 179 ريالًا')==1
+          wr('shein/new-user-code/index.html', s.replace('أكثر من 179 ريالًا','لم يُذكر حد أدنى في السجل'))
+
+          # ---------- en/shein ----------
+          s=rd('en/shein/index.html')
+          assert s.count('More than SAR 179')==1
+          wr('en/shein/index.html', s.replace('More than SAR 179','No minimum stated in the log'))
+
+          # ---------- experiments: keep the record, mark it as old evidence ----------
+          NOTE_AR=(' هذه القائمة من إثبات قديم بتاريخ 17 نوفمبر 2026، ولا تُقرأ كعرض حالي؛ '
+                   'الأرقام المعتمدة الآن هي الواردة في شاشة الاستلام (50% بسقف 40 ر.س للطلبات فوق 79 ر.س، '
+                   'و40% بسقف 80 ر.س) وفي مدخل 5 ديسمبر 2026 (توفير 119.71 ر.س).')
+          s=rd('shein/experiments/index.html')
+          s2,c=re.subn(r'(<dd>)(خصم 50% بحد أقصى 40 ر.س[^<]*?)(</dd>)',
+                       lambda m: m.group(1)+m.group(2)+NOTE_AR+m.group(3), s)
+          assert c==1, 'ar note'
+          wr('shein/experiments/index.html', s2)
+          NOTE_EN=(' This list comes from older evidence dated 17 November 2026 and is not a current offer; '
+                   'the rates we stand behind today are the receipt screen (50% capped at SAR 40 on orders above SAR 79, '
+                   'and 40% capped at SAR 80) and the 5 December 2026 entry (SAR 119.71 saved).')
+          s=rd('en/shein/experiments/index.html')
+          s2,c=re.subn(r'(<dd>)(50% off capped at SAR 40[^<]*?)(</dd>)',
+                       lambda m: m.group(1)+m.group(2)+NOTE_EN+m.group(3), s)
+          assert c==1, 'en note'
+          wr('en/shein/experiments/index.html', s2)
+          print('OK')
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "audit-fix 3: purge coupon rows with no basis in the current log" || true
+          git push || (git pull --rebase --autostash && git push)
