@@ -1,0 +1,111 @@
+name: audit-fix-2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix2.yml
+          git mv 53d043b9-7b65-4224-ba64-2fa422df6944.mp4 assets/evidence/shein-s4t32-search-code.mp4 || true
+          git mv 603ae1f3-a0f8-4725-a3ed-4a0015978767.mp4 assets/evidence/shein-cart-coupon-before-after.mp4 || true
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          def rd(p): return Path(p).read_text(encoding='utf-8')
+          def wr(p,s): Path(p).write_text(s,encoding='utf-8'); print('wrote',p)
+
+          # ---------- A: English China page = China store + Macau (China) recording ----------
+          mac=rd('en/shein/macau/index.html').split('\n')
+          mac_secs=mac[105:109]                      # macau walkthrough, coupons, how-to, questions
+          assert 'id="macau-walkthrough"' in mac_secs[0], mac_secs[0][:80]
+          ch=rd('en/shein/china/index.html').split('\n')
+          assert 'id="canada-walkthrough"' in ch[106], ch[106][:80]
+          assert 'Canada: a separate store' in ch[104], ch[104][:80]
+          assert 'Canada questions' in ch[109], ch[109][:80]
+          ch2=ch[:104]+mac_secs+ch[110:]
+          s='\n'.join(ch2)
+          PAIRS=[
+           ('CODE WAFRA &middot; CHINA &amp; CANADA','CODE WAFRA &middot; CHINA'),
+           ('CODE WAFRA \u00b7 CHINA &amp; CANADA','CODE WAFRA \u00b7 CHINA'),
+           ('SHEIN China &amp; Canada Discount Code Guide','SHEIN China Discount Code Guide'),
+           ('<span>China</span><span>Canada</span>','<span>China</span><span>Macau (China)</span>'),
+           ('Current recordings document the Kuwait, Canada and Macau stores only',
+            'Current recordings document the Kuwait and Macau (China) stores only'),
+           ('No recording from the China store yet; the footage available is from the Canada store in CAD.',
+            'No recording from the China store itself yet; the footage available is from the Macau (China) store in USD.'),
+           ('href="/en/shein/china/#canada-walkthrough">Canada<','href="/en/shein/canada/">Canada<'),
+          ]
+          for o,n in PAIRS:
+              if o in s: s=s.replace(o,n)
+          assert '#canada-walkthrough' not in s and 'Canada store in CAD' not in s and '<span>Canada</span>' not in s and 'Canada and Macau stores' not in s, 'canada leftovers'
+          wr('en/shein/china/index.html',s)
+
+          # ---------- D: homepage last-check date ----------
+          s=rd('index.html')
+          for old,new in [('آخر فحص تقني وتحريري للصفحة: 24 نوفمبر 2026.','آخر فحص تقني وتحريري للصفحة: 8 ديسمبر 2026.'),
+                          ('<dd>2026-11-24 — فحص عرض الصفحة وروابطها وصياغتها، دون تجربة جديدة للرمز داخل التطبيق.</dd>',
+                           '<dd>2026-12-08 — فحص عرض الصفحة وروابطها وصياغتها، دون تجربة جديدة للرمز داخل التطبيق.</dd>')]:
+              assert s.count(old)==1, old[:50]; s=s.replace(old,new)
+          wr('index.html',s)
+
+          # ---------- E: editorial policy vs the 5 December entry ----------
+          s=rd('editorial-policy/index.html')
+          old='يحتاج ملخصًا يبين مبلغ خصم القسيمة وشروط التجربة. هذا لم يظهر في التسجيل الحالي.'
+          new=('يحتاج ملخصًا يبين مبلغ خصم القسيمة وشروط التجربة. سُجّل ذلك في مدخل 5 ديسمبر 2026 '
+               'بلقطتي ملخص السلة قبل الرمز وبعده، وهو دليل قدّمه صاحب الموقع وليس تسجيلًا مستقلًا.')
+          assert s.count(old)==1; wr('editorial-policy/index.html',s.replace(old,new))
+
+          # ---------- H: unverified Canada numbers ----------
+          s=rd('shein/canada/index.html')
+          old='<strong>قسيمة 60%</strong><p>للطلبات التي تتجاوز CA$5، بسقف خصم CA$20،'
+          new='<strong>قسيمة بنسبة معلنة</strong><p>بحد أدنى للطلب وسقف خصم معلنين في التطبيق،'
+          assert s.count(old)==1; wr('shein/canada/index.html',s.replace(old,new))
+          s=rd('en/shein/canada/index.html')
+          old='<strong>60% coupon</strong><p>For orders over CA$5, capped at CA$20,'
+          new='<strong>Coupon with a stated rate</strong><p>With a minimum spend and a cap shown in the app,'
+          assert s.count(old)==1; wr('en/shein/canada/index.html',s.replace(old,new))
+
+          # ---------- I: title pattern ----------
+          s=rd('shein/how-to-use/index.html')
+          old='<title>كود وفرة | طريقة استخدام كود شي ان S4T32 خطوة بخطوة</title>'
+          new='<title>طريقة استخدام كود شي ان S4T32 خطوة بخطوة | كود وفرة</title>'
+          assert s.count(old)==1; wr('shein/how-to-use/index.html',s.replace(old,new))
+
+          # ---------- L: Macau pages consolidated into the China page ----------
+          for f in ['shein/macau/index.html','en/shein/macau/index.html']:
+              s=rd(f); old='<meta name="robots" content="index,follow,max-image-preview:large">'
+              assert s.count(old)==1, f
+              wr(f,s.replace(old,'<meta name="robots" content="noindex,follow">'))
+
+          # ---------- N: video paths (files moved by git mv in the workflow) ----------
+          MOVES={'53d043b9-7b65-4224-ba64-2fa422df6944.mp4':'shein-s4t32-search-code.mp4',
+                 '603ae1f3-a0f8-4725-a3ed-4a0015978767.mp4':'shein-cart-coupon-before-after.mp4'}
+          for f in ['index.html','shein/index.html','llms.txt']:
+              s=rd(f); n=0
+              for old,new in MOVES.items():
+                  n+=s.count('/'+old); s=s.replace('/'+old,'/assets/evidence/'+new)
+              assert n>0, f
+              s=s.replace('<video class="us-demo-video" controls preload="metadata"','<video class="us-demo-video" controls preload="none"')
+              wr(f,s); print('  refs updated',f,n)
+
+          # ---------- C: Black Friday section becomes a retrospective ----------
+          s=rd('shein/index.html')
+          old='<h2>تخفيضات نوفمبر والجمعة البيضاء: جهّز القسائم قبل السلة</h2>'
+          new=('<h2>ما تعلمناه من الجمعة البيضاء 2026</h2>'
+               '<p class="small-text">انتهت الجمعة البيضاء في 27 نوفمبر 2026. هذا ملخص ما كان ينفع قبلها، وما يبقى صالحًا بعدها.</p>')
+          assert s.count(old)==1; wr('shein/index.html',s.replace(old,new))
+          print('OK')
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "audit-fix 2: China recording, dates, Canada numbers, video paths, Macau noindex" || true
+          git push || (git pull --rebase --autostash && git push)
