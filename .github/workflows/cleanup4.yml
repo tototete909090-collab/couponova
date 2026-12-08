@@ -35,3 +35,4 @@ jobs:
           git add -A
           git commit -m "purge junk and old brand name" || true
           git push || (git pull --rebase --autostash && git push)
+# run 1
