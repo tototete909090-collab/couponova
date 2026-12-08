@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+
+  <title>Reebok discount code | Code Wafra</title>
+  <meta name="description" content="Reebok discount code: how to reach the best available price on Reebok shoes and apparel from the official store, and what to check before paying. We have no verified code; the link applies the best price.">
+
+  <link rel="canonical" href="https://codewafra.com/en/reebok/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+<style>
+    .fact-list { margin: 18px 0 0; padding: 0; list-style: none; }
+    .fact-list li { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between;
+      padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .fact-list li:last-child { border-bottom: 0; }
+    .fact-list strong { color: var(--white); font-weight: 700; }
+    .fact-list span { color: var(--white); opacity: .92; }
+    .checkline { font-size: 13px; margin-top: 14px; opacity: .85; }
+    ol.steps { margin: 18px 0 0; padding-inline-start: 22px; }
+    ol.steps li { margin-bottom: 10px; font-size: 15px; line-height: 1.9; }
+    table.ship { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+    table.ship th, table.ship td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: start; vertical-align: top; }
+    table.ship th { color: var(--white); font-weight: 700; }
+    .tbl-wrap { overflow-x: auto; }
+
+    .offer-card { margin: 30px auto 0; max-width: 760px; padding: 26px 20px; text-align: center;
+      background: linear-gradient(145deg, #171717, #090909); border: 1px solid #555;
+      border-radius: 20px; box-shadow: 0 12px 35px rgba(0,0,0,.25); }
+    .offer-label { color: #d2bd79; margin: 0 0 14px; font-size: 1rem; font-weight: 700; }
+    .offer-link { display: block; margin: 0 auto; max-width: 620px; padding: 20px 24px;
+      border-r
