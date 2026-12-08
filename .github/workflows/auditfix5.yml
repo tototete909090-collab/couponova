@@ -1,0 +1,41 @@
+name: audit-fix-5
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix5.yml
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          VARIANTS=['اي هيرب','ايهيرب','ايهرب']
+          def wr(p,s): Path(p).write_text(s,encoding='utf-8')
+          files=0
+          for f in sorted(Path('.').rglob('index.html')):
+              s=f.read_text(encoding='utf-8'); o=s
+              s=s.replace('عشان تستفيد','حتى تستفيد').replace('إيوا','ايوا')
+              # first Arabic mention of iHerb must use the official form
+              pos=[(s.find(v),v) for v in VARIANTS if s.find(v)!=-1]
+              if pos:
+                  pos.sort()
+                  p0,v0=pos[0]
+                  if v0!='اي هيرب':
+                      s=s[:p0]+'اي هيرب'+s[p0+len(v0):]
+              if s!=o:
+                  wr(f,s); files+=1
+          print('files changed',files)
+          assert files>=10, files
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "audit-fix 5: formal wording and official store name on first mention" || true
+          git push || (git pull --rebase --autostash && git push)
