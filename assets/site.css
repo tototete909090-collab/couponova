@@ -891,8 +891,12 @@ details > summary {
     box-shadow: 0 10px 26px rgba(0,0,0,.45);
   }
   body.has-cta-code {
-    padding-bottom: 150px;
+    padding-bottom: 200px;
   }
+}
+
+@media (max-width: 640px) {
+  html { scroll-padding-bottom: 210px; }
 }
 
 @media (max-width: 640px) {
