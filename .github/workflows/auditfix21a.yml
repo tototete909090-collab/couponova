@@ -1,0 +1,66 @@
+name: audit-fix-21a
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix21a.yml
+          cat > /tmp/cfg.json <<'JSON'
+          {"files":[{"path":"index.html","stores":[{"name":"كود خصم تيمو","href":"/temu/","code":"rfb557552","link":"https://www.temu.com/","rel":"rel=\"noopener noreferrer\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":"انسخ الرمز rfb557552"},{"name":"كود خصم اي هيرب","href":"/iherb/","code":"MJA7369","link":"https://www.iherb.com/","rel":"rel=\"noopener noreferrer\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":"انسخ الرمز MJA7369"},{"name":"كود خصم علي اكسبرس","href":"/aliexpress/","code":"","link":"https://s.click.aliexpress.com/e/_c3xzgmmZ","rel":"rel=\"nofollow sponsored noopener\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":""},{"name":"كود خصم شيك مي","href":"/chicme/","code":"","link":"https://rzekl.com/g/gf807z8tar1988290c24312b8f391a/","rel":"rel=\"nofollow sponsored noopener\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":""},{"name":"كود خصم ايوا","href":"/eyewa/","code":"","link":"https://dorinebeaumont.com/g/5brfq9vg0i1988290c24b7da7466f8/","rel":"rel=\"nofollow sponsored noopener\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":""},{"name":"كود خصم اتش اند ام الإمارات","href":"/hm/","code":"","link":"https://gndrz.com/g/hzlo6dpe2b1988290c241b24ab9504/","rel":"rel=\"nofollow sponsored noopener\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":""},{"name":"كود خصم اتش اند ام السعودية","href":"/hm/saudi/","code":"","link":"https://gndrz.com/g/hzlo6dpe2b1988290c241b24ab9504/?ulp=https%3A%2F%2Fsa.hm.com%2F","rel":"rel=\"nofollow sponsored noopener\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":""},{"name":"كود خصم دي كي ان واي السعودية","href":"/dkny/","code":"","link":"https://plrvq.com/g/o8vhdobxgs1988290c24414deb9469/","rel":"rel=\"nofollow sponsored noopener\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":""},{"name":"كود خصم شي ان","href":"/shein/","code":"S4T32","link":"https://www.shein.com/","rel":"rel=\"noopener noreferrer\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":"انسخ الرمز S4T32"},{"name":"كود خصم شي ان الإمارات","href":"/shein/uae/","code":"S4T32","link":"https://www.shein.com/","rel":"rel=\"noopener noreferrer\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":"انسخ الرمز S4T32"},{"name":"كود خصم جلوبال يو","href":"/globalyo/","code":"","link":"https://ad.admitad.com/g/hphyrzofyp1988290c247801e98dae/","rel":"rel=\"nofollow sponsored noopener\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":""},{"name":"كود خصم علي بابا","href":"/alibaba/","code":"","link":"https://rzekl.com/g/pm1aev55cl1988290c24219aa26f6f/","rel":"rel=\"nofollow sponsored noopener\"","copy_label":"نسخ الكود","link_label":"اضغط رابط الخصم للحصول على القسائم","copy_aria":""}]}]}
+          JSON
+          cat > /tmp/patch.py <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          cfg = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          CSS = ('<style id="store-list-css">\n'
+                 '.store-list{display:grid;gap:14px;margin-top:16px}\n'
+                 '.store-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}\n'
+                 '.store-name{font-weight:700;font-size:16px;color:var(--text);text-decoration:none}\n'
+                 '.store-name:hover,.store-name:focus-visible{color:var(--gold-bright)}\n'
+                 '.store-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}\n'
+                 '.store-btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:999px;font-size:15px;font-family:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--gold-deep)}\n'
+                 '.store-btn-copy{background:transparent;color:var(--gold-bright)}\n'
+                 '.store-btn-copy:hover,.store-btn-copy:focus-visible{background:rgba(212,175,55,.12)}\n'
+                 '.store-btn-link{background:var(--gold);color:#0b0b0b;font-weight:700;text-align:center}\n'
+                 '.store-btn-link:hover,.store-btn-link:focus-visible{background:var(--gold-bright)}\n'
+                 '@media (max-width:640px){.store-item{flex-direction:column;align-items:stretch}.store-actions{flex-direction:column;align-items:stretch}.store-btn{width:100%}}\n'
+                 '</style>\n')
+          for item in cfg['files']:
+              f = Path(item['path'])
+              s = f.read_text(encoding='utf-8')
+              start = s.find('id="store-guides"')
+              assert start > 0
+              end = s.find('</section>', start)
+              assert end > start
+              sec = s[start:end]
+              p1 = sec.find('</p>')
+              assert p1 > 0
+              head = sec[:p1 + 4]
+              rows = []
+              for st in item['stores']:
+                  acts = []
+                  if st['code']:
+                      acts.append('<button class="store-btn store-btn-copy" type="button" data-copy="' + st['code'] + '" aria-label="' + st['copy_aria'] + '">' + st['copy_label'] + ' <span dir="ltr">' + st['code'] + '</span></button>')
+                  acts.append('<a class="store-btn store-btn-link" href="' + st['link'] + '" target="_blank" rel="' + st['rel'] + '">' + st['link_label'] + '</a>')
+                  rows.append('<div class="store-item"><a class="store-name" href="' + st['href'] + '">' + st['name'] + '</a><div class="store-actions">' + ''.join(acts) + '</div></div>')
+              block = '<div class="store-list">\n        ' + '\n        '.join(rows) + '\n      </div>\n    </div>\n  '
+              s = s[:start] + head + block + s[end:]
+              if 'id="store-list-css"' not in s:
+                  s = s.replace('</head>', CSS + '</head>', 1)
+              f.write_text(s, encoding='utf-8')
+              print(item['path'], 'stores', len(item['stores']))
+          PY
+          python3 /tmp/patch.py /tmp/cfg.json
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 21a: copy and discount-link buttons on the store list (ar)' || true
+          git push || (git pull --rebase --autostash && git push)
