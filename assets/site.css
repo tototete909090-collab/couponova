@@ -795,3 +795,18 @@ html[lang="ar"] .hero-code-strip .hero-code-label {
 
 /* Accessibility: consent banner links must not rely on colour alone */
 #cwConsent a{text-decoration:underline}
+
+/* tap targets on small screens: links and disclosures at least 40px tall */
+.site-footer a {
+  display: inline-block;
+  padding: 11px 0;
+}
+
+details > summary {
+  padding: 11px 0;
+}
+
+.text-link,
+.shein-video-link {
+  padding: 6px 0;
+}
