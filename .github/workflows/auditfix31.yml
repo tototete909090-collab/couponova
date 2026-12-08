@@ -1,0 +1,36 @@
+name: audit-fix-31
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix31.yml
+          cat > /tmp/patch.py <<'PY'
+          from pathlib import Path
+          total = 0
+          for path in ['index.html', 'iherb/index.html', 'temu/index.html']:
+              f = Path(path)
+              s = f.read_text(encoding='utf-8')
+              n = s.count('ايهرب')
+              if n:
+                  s = s.replace('ايهرب', 'اي هيرب')
+                  f.write_text(s, encoding='utf-8')
+                  total += n
+              print(path, n)
+          print('total replaced', total)
+          assert total > 0, 'no replacement made'
+          PY
+          python3 /tmp/patch.py
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 31: standardise the Arabic spelling of iHerb as اي هيرب' || true
+          git push || (git pull --rebase --autostash && git push)
