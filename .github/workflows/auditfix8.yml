@@ -1,0 +1,52 @@
+name: audit-fix-8
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix8.yml
+          python3 - <<'PY'
+          from pathlib import Path
+          def rd(p): return Path(p).read_text(encoding='utf-8')
+          def wr(p,s): Path(p).write_text(s,encoding='utf-8'); print('wrote',p)
+
+          c=rd('assets/site.css')
+          assert '.site-footer a' not in c
+          add = """
+/* tap targets on small screens: links and disclosures at least 40px tall */
+.site-footer a {
+  display: inline-block;
+  padding: 11px 0;
+}
+
+details > summary {
+  padding: 11px 0;
+}
+
+.text-link,
+.shein-video-link {
+  padding: 6px 0;
+}
+"""
+          if not c.endswith('\n'): c += '\n'
+          wr('assets/site.css', c + add)
+
+          f='shein/black-friday/index.html'
+          s=rd(f)
+          assert s.count('preload="metadata"')==1, s.count('preload="metadata"')
+          wr(f, s.replace('preload="metadata"','preload="none"'))
+          print('OK')
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "audit-fix 8: larger tap targets in footer, disclosures and text links" || true
+          git push || (git pull --rebase --autostash && git push)
