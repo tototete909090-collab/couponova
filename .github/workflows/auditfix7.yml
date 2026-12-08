@@ -1,0 +1,79 @@
+name: audit-fix-7
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix7.yml
+          python3 - <<'PY'
+          import subprocess, re
+          from pathlib import Path
+          def rd(p): return Path(p).read_text(encoding='utf-8')
+          def wr(p,s): Path(p).write_text(s,encoding='utf-8'); print('wrote',p)
+
+          EV='assets/evidence/'
+          REN=[
+          ('WhatsApp Video 2026-11-24 at 9.08.30 AM.mp4','shein-s4t32-uk-app-2026-11-24.mp4'),
+          ('WhatsApp Video 2026-11-24 at 9.08.32 AM.mp4','shein-bf-gbp-en-app-2026-11-24.mp4'),
+          ('WhatsApp Video 2026-11-27 at 3.23.18 PM.mp4','shein-s4t32-kuwait-en-app-2026-11-27.mp4'),
+          ('WhatsApp Video 2026-11-27 at 3.23.19 PM.mp4','shein-s4t32-canada-ar-2026-11-27.mp4'),
+          ('WhatsApp Video 2026-11-27 at 3.23.20 PM.mp4','shein-s4t32-canada-en-2026-11-27.mp4'),
+          ('WhatsApp Video 2026-11-27 at 6.38.02 PM.mp4','shein-s4t32-kuwait-ar-2026-11-27.mp4'),
+          ('WhatsApp Video 2026-11-27 at 6.38.03 PM.mp4','shein-s4t32-macau-ar-2026-11-27.mp4'),
+          ('WhatsApp Video 2026-11-27 at 9.33.20 PM.mp4','shein-bf-sale-saudi-2026-11-27.mp4'),
+          ]
+          for old,new in REN:
+              assert Path(EV+old).exists(), ('missing', old)
+              assert not Path(EV+new).exists(), ('exists', new)
+              subprocess.run(['git','mv',EV+old,EV+new],check=True)
+              print('mv',old,'->',new)
+
+          for dup in ['WhatsApp Video 2026-11-27 at 3.23.19 PM (1).mp4',
+                      'WhatsApp Video 2026-11-27 at 3.23.22 PM (1).mp4']:
+              subprocess.run(['git','rm','-q',EV+dup],check=True)
+              print('rm',dup)
+
+          REF={
+          'WhatsApp%20Video%202026-11-24%20at%209.08.30%20AM.mp4':'shein-s4t32-uk-app-2026-11-24.mp4',
+          'WhatsApp%20Video%202026-11-24%20at%209.08.32%20AM.mp4':'shein-bf-gbp-en-app-2026-11-24.mp4',
+          'WhatsApp%20Video%202026-11-27%20at%203.23.18%20PM.mp4':'shein-s4t32-kuwait-en-app-2026-11-27.mp4',
+          'WhatsApp%20Video%202026-11-27%20at%203.23.19%20PM.mp4':'shein-s4t32-canada-ar-2026-11-27.mp4',
+          'WhatsApp%20Video%202026-11-27%20at%203.23.20%20PM.mp4':'shein-s4t32-canada-en-2026-11-27.mp4',
+          'WhatsApp%20Video%202026-11-27%20at%206.38.02%20PM.mp4':'shein-s4t32-kuwait-ar-2026-11-27.mp4',
+          'WhatsApp%20Video%202026-11-27%20at%206.38.03%20PM.mp4':'shein-s4t32-macau-ar-2026-11-27.mp4',
+          'WhatsApp%20Video%202026-11-27%20at%209.33.20%20PM.mp4':'shein-bf-sale-saudi-2026-11-27.mp4',
+          }
+          hit=0
+          for f in Path('.').rglob('*.html'):
+              s=rd(f); o=s
+              for a,b in REF.items():
+                  if a in s:
+                      hit+=s.count(a); s=s.replace(a,b)
+              if s!=o: wr(f,s)
+          print('references updated:',hit)
+          assert hit==9, hit
+
+          for f,n in [('en/shein/index.html',1),('shein/index.html',2)]:
+              s=rd(f)
+              assert s.count('preload="metadata"')==n, (f,s.count('preload="metadata"'))
+              s=s.replace('preload="metadata"','preload="none"')
+              wr(f,s)
+
+          left=[str(p) for p in Path(EV).glob('*.mp4') if 'WhatsApp' in p.name]
+          assert not left, left
+          print('remaining whatsapp names:',left)
+          print('OK')
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "audit-fix 7: descriptive video filenames, drop duplicate files, preload none" || true
+          git push || (git pull --rebase --autostash && git push)
