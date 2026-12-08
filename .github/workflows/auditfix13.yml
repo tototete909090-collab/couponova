@@ -16,17 +16,19 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           p=Path('assets/site.css'); c=p.read_text(encoding='utf-8')
-          old="""@media (max-width: 640px) {
-  .discount-cta-wrap {
-    position: fixed;"""
-          new="""@media (max-width: 640px) {
-  .discount-cta-wrap .discount-cta {
-    position: static;
-    inset: auto;
-    width: 100%;
-  }
-  .discount-cta-wrap {
-    position: fixed;"""
+          old="\n".join([
+          "@media (max-width: 640px) {",
+          "  .discount-cta-wrap {",
+          "    position: fixed;"])
+          new="\n".join([
+          "@media (max-width: 640px) {",
+          "  .discount-cta-wrap .discount-cta {",
+          "    position: static;",
+          "    inset: auto;",
+          "    width: 100%;",
+          "  }",
+          "  .discount-cta-wrap {",
+          "    position: fixed;"])
           assert c.count(old)==1, c.count(old)
           p.write_text(c.replace(old,new),encoding='utf-8')
           print('css patched')
