@@ -1,0 +1,36 @@
+name: audit-fix-35
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix35.yml
+          cat > /tmp/patch.py <<'PY'
+          from pathlib import Path
+
+          css = Path('assets/site.css')
+          s = css.read_text(encoding='utf-8')
+          anchor = '@media (max-width: 640px) {\n  html { scroll-padding-bottom: 210px; }\n}'
+          assert s.count(anchor) == 1, 'anchor not found'
+          rule = ('@media (max-width: 640px) {\n'
+                  '  body.has-cta-code .coupon-code-box .button { display: none; }\n'
+                  '  body.has-cta-code .coupon-code-box { padding-bottom: 14px; }\n'
+                  '}')
+          s = s.replace(anchor, anchor + '\n\n' + rule, 1)
+          css.write_text(s, encoding='utf-8')
+          print('rule added')
+          PY
+          python3 /tmp/patch.py
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 35: hide the in-article copy button on phones where the bar repeats it' || true
+          git push || (git pull --rebase --autostash && git push)
