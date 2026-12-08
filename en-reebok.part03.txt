@@ -1,0 +1,41 @@
+t to you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <h2>What this Reebok store is</h2>
+    <p>It is the official Reebok store for the UAE at reebok.ae, selling footwear, apparel and accessories for men, women and kids, priced in UAE dirhams. The affiliate programme we work with through Admitad covers the UAE and Saudi Arabia.</p>
+    <p>The brand is known for training and street shoes, with lines such as Club C, Classic and Nano. The store sometimes shows sale prices on its homepage.</p>
+    <ul class="fact-list">
+      <li><strong>Store type</strong><span>Official brand store, not a reseller</span></li>
+      <li><strong>Categories</strong><span>Footwear, apparel, accessories</span></li>
+      <li><strong>Currency</strong><span>UAE dirham</span></li>
+      <li><strong>Coverage</strong><span>UAE store; the affiliate programme also covers Saudi Arabia</span></li>
+      <li><strong>Sales</strong><span>Shown on the site and change often; what you see there is current</span></li>
+    </ul>
+    <p class="checkline">When this page was written (8 December 2026) the homepage showed, for example, the Club C 85 at AED 189 from AED 449, and the Workout Plus at AED 399 from AED 549. That is a dated snapshot, not a promise of price.</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2>How to buy</h2>
+    <ol class="steps">
+      <li>Open the store from the button above and set your shipping country if asked.</li>
+      <li>Pick a category or search the model by name (Club C, Nano, Classic).</li>
+      <li>On the product page, check which sizes are available and in which colour.</li>
+      <li>Read the size chart on the product page before choosing.</li>
+      <li>Pay inside the store, and check the final total with shipping before confirming.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="check">
+  <div class="wrap">
+    <h2>Check these before paying</h2>
+    <ul class="fact-list">
+      <li><strong>Size</strong><span>Reebok sizing varies by model; use the page chart, not your usual size</span></li>
+      <li><strong>Returns</strong><span>Window, condition of the item, and who pays return shipping</span></li>
+      <li><strong>Shipping</strong><span>Cost and timing,
