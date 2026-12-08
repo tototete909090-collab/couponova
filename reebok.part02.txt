@@ -1,0 +1,48 @@
+ne;
+      font-size: clamp(1.15rem, 3.4vw, 1.55rem); font-weight: 900; line-height: 1.5;
+      box-shadow: 0 8px 24px rgba(242,201,76,.18); }
+    .offer-link:hover { opacity: .92; }
+    .offer-hint { margin: 16px auto 0; max-width: 560px; color: #d8d8d8; font-size: .92rem; line-height: 1.8; }
+    .offer-note { margin: 10px auto 0; max-width: 560px; color: #aaa; font-size: .85rem; }
+
+  </style>
+  <link rel="alternate" hreflang="ar" href="https://codewafra.com/reebok/">
+  <link rel="alternate" hreflang="en" href="https://codewafra.com/en/reebok/">
+  <link rel="alternate" hreflang="x-default" href="https://codewafra.com/reebok/">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="container navbar">
+    <a class="logo" href="/" aria-label="كود وفرة - الصفحة الرئيسية">
+      <span class="logo-mark" aria-hidden="true">C</span>
+      كود وفرة
+    </a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="/">الرئيسية</a>
+      <a href="/shein/">تفاصيل شي ان</a>
+      <a href="/shein/how-to-use/">طريقة الاستخدام</a>
+      <a href="/iherb/">تفاصيل ايهرب</a>
+      <a class="language-link" href="https://codewafra.com/en/reebok/" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">دليل شراء</p>
+    <h1>كود خصم ريبوك</h1>
+    <p class="lead">لا يوجد كود خصم موثّق لدينا لريبوك، والرابط أدناه يفتح المتجر الرسمي ويحفظ لك أفضل سعر متاح عليه. هذه الصفحة تشرح ما تتحقق منه قبل الدفع.</p>
+    <div class="offer-card">
+      <p class="offer-label">الرابط يفعّل أفضل سعر متاح الآن</p>
+      <a class="offer-link" href="https://ficca2021.com/g/c03arsuvru1988290c24f3199c6ed1/" target="_blank" rel="nofollow sponsored noopener">اضغط الرابط لتفعيل الخصم</a>
+      <p class="offer-hint">لا يوجد كود خصم موثّق لريبوك. الضغط على الرابط يفتح متجر ريبوك الرسمي عبر برنامج الشركاء، ويظهر السعر النهائي كما يعرضه المتجر في بلدك.</p>
+      <p class="offer-note">هذا رابط تتبع من برنامج Admitad. قد نحصل على عمولة على الشراء، دون أي زيادة على سعرك.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <h2>ما هو متجر ريبوك هذا</h2>
+    <p>هو المتجر الرسمي لريبوك في الإمارات على العنوان reebok.ae، ويبيع أ
