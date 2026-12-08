@@ -873,6 +873,11 @@ details > summary {
   letter-spacing: .04em;
 }
 @media (max-width: 640px) {
+  .discount-cta-wrap .discount-cta {
+    position: static;
+    inset: auto;
+    width: 100%;
+  }
   .discount-cta-wrap {
     position: fixed;
     inset-inline: 12px;
