@@ -1,0 +1,37 @@
+name: cleanup4
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'purge-brand')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,glob
+          R=[('index.html','كود وفرة | Code Wafra (كوبونافا)','كود وفرة | Code Wafra'),
+          ('index.html','(كوبونافا)',''),
+          ('index.html','كوبونافا','كود وفرة'),
+          ('shein/index.html','Couponova by Code Wafra | كود وفرة','كود وفرة | Code Wafra'),
+          ('locales/languages.json','"project": "Couponova"','"project": "Code Wafra"'),
+          ('data/coupons.json','Couponova','كود وفرة'),
+          ('README.md','Code Wafra (كوبونافا)','Code Wafra'),
+          ('README.ar.md','كود وفرة (كوبونافا)','كود وفرة')]
+          for f,a,b in R:
+              s=open(f,encoding='utf-8').read()
+              if a in s:
+                  open(f,'w',encoding='utf-8').write(s.replace(a,b)); print('fixed',f)
+          J=list(glob.glob('*.part*.txt'))+['index (4).html','couponova_shein_update (4).zip','trigger.txt','couponova-languages (1).json','.github/workflows/assemble.yml','.github/workflows/cleanup.yml','.github/workflows/cleanup2.yml','.github/workflows/cleanup3.yml','.github/workflows/cleanup4.yml','.github/workflows/.github']
+          for f in J:
+              if os.path.exists(f): os.remove(f); print('del',f)
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "purge junk and old brand name" || true
+          git push || (git pull --rebase --autostash && git push)
