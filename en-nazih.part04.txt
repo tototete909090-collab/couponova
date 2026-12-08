@@ -1,0 +1,47 @@
+span></li>
+      <li><strong>Expiry</strong><span>Particularly on hair and beauty treatments</span></li>
+      <li><strong>Shipping</strong><span>Cost, timing and coverage inside Saudi Arabia</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="limits">
+  <div class="wrap">
+    <h2>What we do not guarantee</h2>
+    <p>We do not sell or ship, we cannot guarantee that a product or size is in stock, and we do not verify the ingredients of any preparation or whether it suits your skin. This page describes the store; the product page is what applies.</p>
+    <p>We also have no verified Nazih discount code, and we do not publish one we have not checked.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is there a Nazih discount code?</summary><p>We publish none because we have no verified code. The link above is a tracking link only.</p></details>
+    <details><summary>Does it sell to individuals or only to salons?</summary><p>The online store is open to buyers, and the range is aimed at professionals. Check the terms if you are ordering in quantity.</p></details>
+    <details><summary>Does it ship outside Saudi Arabia?</summary><p>We have not verified shipping outside Saudi Arabia. Ask their customer service before paying.</p></details>
+    <details><summary>Are the products genuine?</summary><p>Nazih distributes the brands listed, and sales run through its own store. We do not inspect each shipment.</p></details>
+  </div>
+</section>
+
+<section class="section" id="related">
+  <div class="wrap">
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="/en/reebok/">Reebok: training shoes</a></li>
+      <li><a href="/en/eyewa/">Eyewa</a></li>
+      <li><a href="/en/dkny/">DKNY</a></li>
+      <li><a href="/en/iherb/">iHerb</a></li>
+    </ul>
+    <p class="disclosure">Disclosure: this page is an independent guide. We may earn a commission if you buy through its tracking link, at no extra cost to you. We do not own or represent the Nazih store.</p>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row">
+      <strong>Code Wafra</strong>
+      <nav class="footer-links" aria-label="Site links">
+        <a class="text-link" h
