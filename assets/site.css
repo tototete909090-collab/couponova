@@ -900,6 +900,11 @@ details > summary {
 }
 
 @media (max-width: 640px) {
+  body.has-cta-code .coupon-code-box .button { display: none; }
+  body.has-cta-code .coupon-code-box { padding-bottom: 14px; }
+}
+
+@media (max-width: 640px) {
   section[id], main[id] { scroll-margin-top: 260px; }
 }
 
