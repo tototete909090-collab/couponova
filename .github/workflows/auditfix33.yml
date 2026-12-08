@@ -1,0 +1,62 @@
+name: audit-fix-33
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix33.yml
+          cat > /tmp/patch.py <<'PY'
+          import re
+          from pathlib import Path
+
+          TRACK = 'https://iherb.co/LENX98KX?rcode=MJA7369&amp;utm_medium=appshare'
+          OLD_A = 'href="https://www.iherb.com/" target="_blank" rel="noopener noreferrer"'
+          NEW_A = 'href="%s" target="_blank" rel="nofollow sponsored noopener"' % TRACK
+
+          changed = []
+          for f in ['index.html', 'en/index.html', 'iherb/index.html']:
+              p = Path(f); s = p.read_text(encoding='utf-8')
+              n = s.count(OLD_A)
+              if n:
+                  s = s.replace(OLD_A, NEW_A)
+                  p.write_text(s, encoding='utf-8')
+              changed.append((f, n))
+
+          for f in ['iherb/index.html', 'temu/index.html', 'shein/index.html']:
+              p = Path(f); s = p.read_text(encoding='utf-8')
+              s2, n = re.subn(r'(class="copy-code-button" data-code="([A-Za-z0-9]+)")(?! data-copy)', lambda m: m.group(1) + ' data-copy="' + m.group(2) + '"', s)
+              if n:
+                  p.write_text(s2, encoding='utf-8')
+              changed.append((f + ' copy-btn', n))
+
+          p = Path('en/iherb/index.html'); s = p.read_text(encoding='utf-8')
+          anchor = '  <section class="section" id="what">'
+          block = ('  <div class="discount-cta-wrap">\n'
+                   '    <a class="discount-cta" href="%s" target="_blank" rel="nofollow sponsored noopener">Get the discount</a>\n'
+                   '    <p class="discount-cta-code">Code: <strong>MJA7369</strong> <button type="button" class="copy-code-button" data-code="MJA7369" data-copy="MJA7369">Copy code</button></p>\n'
+                   '  </div>\n\n') % TRACK
+          assert 'discount-cta-wrap' not in s, 'en/iherb already has a CTA'
+          assert s.count(anchor) == 1, 'anchor not unique'
+          s = s.replace(anchor, block + anchor, 1)
+          p.write_text(s, encoding='utf-8')
+          changed.append(('en/iherb CTA', 1))
+
+          print(changed)
+          for f in ['index.html', 'en/index.html', 'iherb/index.html', 'en/iherb/index.html']:
+              s = Path(f).read_text(encoding='utf-8')
+              print(f, 'iherb.co:', s.count('iherb.co/LENX98KX'), 'plain:', s.count('https://www.iherb.com/"'), 'sponsored:', s.count('nofollow sponsored noopener'))
+          PY
+          python3 /tmp/patch.py
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 33: iHerb tracking link in every iHerb button' || true
+          git push || (git pull --rebase --autostash && git push)
