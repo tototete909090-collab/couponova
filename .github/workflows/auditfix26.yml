@@ -1,0 +1,37 @@
+name: audit-fix-26
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix26.yml
+          cat > /tmp/cfg.json <<'JSON'
+          {"path":"assets/site.css","guard":"padding-inline-end: 104px","block":"\n@media (max-width: 640px) {\n  .site-header .navbar {\n    position: relative;\n    min-height: 0;\n    padding-block: 10px;\n    padding-inline-end: 104px;\n    gap: 8px;\n    align-items: center;\n  }\n  .site-header .logo { font-size: 19px; letter-spacing: -.5px; }\n  .site-header .logo-mark { width: 30px; height: 30px; margin-inline-end: 6px; border-radius: 9px; font-size: 15px; }\n  .site-header .nav-links {\n    flex: 0 0 100%;\n    width: 100%;\n    display: flex;\n    flex-wrap: nowrap;\n    justify-content: flex-start;\n    gap: 16px;\n    overflow-x: auto;\n    white-space: nowrap;\n    font-size: 13px;\n    padding-bottom: 2px;\n    scrollbar-width: none;\n  }\n  .site-header .nav-links::-webkit-scrollbar { display: none; }\n  .site-header .nav-links a { flex: 0 0 auto; }\n  .site-header .nav-links .language-link { position: absolute; top: 10px; inset-inline-end: 0; margin: 0; padding: 7px 12px; }\n  section[id], main[id] { scroll-margin-top: 150px; }\n}\n"}
+          JSON
+          cat > /tmp/patch.py <<'PY'
+          import json, sys
+          from pathlib import Path
+          cfg = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          f = Path(cfg['path'])
+          s = f.read_text(encoding='utf-8')
+          assert cfg['guard'] not in s, 'already present'
+          if not s.endswith('\n'):
+              s += '\n'
+          s += cfg['block']
+          f.write_text(s, encoding='utf-8')
+          print('appended', len(cfg['block']), 'chars to', cfg['path'])
+          PY
+          python3 /tmp/patch.py /tmp/cfg.json
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m 'audit-fix 26: single-row scrollable mobile nav and shorter header' || true
+          git push || (git pull --rebase --autostash && git push)
