@@ -1,0 +1,30 @@
+name: audit-fix-9g
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message,'audit-fix')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git rm -q --ignore-unmatch -r .github/workflows/auditfix9g.yml
+          python3 - <<'PY'
+          import re,json
+          from pathlib import Path
+          f=Path('shein/how-to-use/index.html'); s=f.read_text(encoding='utf-8')
+          T='كود خصم شي ان: طريقة استخدام S4T32 خطوة بخطوة | كود وفرة'
+          s,n=re.subn(r'<title>[^<]*</title>','<title>'+T+'</title>',s,1); assert n==1
+          s=re.sub(r'("@type": "WebPage",\s*"@id": "[^"]*",\s*"name": )"[^"]*"',lambda m:m.group(1)+json.dumps(T,ensure_ascii=False),s,1)
+          assert s.count('<details')>=6
+          f.write_text(s,encoding='utf-8'); print('title',len(T))
+          PY
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "audit-fix 9g: Arabic search title on shein how-to-use" || true
+          git push || (git pull --rebase --autostash && git push)
