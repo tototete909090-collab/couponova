@@ -1,0 +1,21 @@
+name: cta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ ! -f scripts/cta.py ]; then echo "nothing to do"; exit 0; fi
+          python3 scripts/cta.py
+          rm -f scripts/cta.py .github/workflows/cta.yml
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "point accepted-program CTAs at the Admitad deeplinks" || true
+          git push || (git pull --rebase --autostash && git push)
