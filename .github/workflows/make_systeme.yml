@@ -1,0 +1,21 @@
+name: makesysteme
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ ! -f scripts/make_systeme.py ]; then echo "nothing to do"; exit 0; fi
+          python3 scripts/make_systeme.py
+          rm -f scripts/make_systeme.py .github/workflows/make_systeme.yml
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "add systeme.io page (AR) with sitemap and llms entries" || true
+          git push || (git pull --rebase --autostash && git push)
