@@ -1,0 +1,29 @@
+name: cta5
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('cartlow/index.html')
+          t = p.read_text(encoding='utf-8')
+          old = "\u0627\u0644\u0631\u0627\u0628\u0637 \u064a\u0641\u062a\u062d \u0645\u0648\u0642\u0639 \u0643\u0627\u0631\u062a\u0641\u0644\u0648 \u0627\u0644\u0631\u0633\u0645\u064a."
+          new = "\u0627\u0644\u0631\u0627\u0628\u0637 \u064a\u0641\u062a\u062d \u0645\u0648\u0642\u0639 \u0643\u0627\u0631\u062a\u0641\u0644\u0648 \u0639\u0628\u0631 \u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u0634\u0631\u0627\u0643\u0629."
+          assert t.count(old) == 1, t.count(old)
+          p.write_text(t.replace(old, new), encoding='utf-8')
+          print('hint updated')
+          PY
+          rm -f .github/workflows/cta5.yml
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "name the partner programme in the Arabic Cartlow offer hint" || true
+          git push || (git pull --rebase --autostash && git push)
