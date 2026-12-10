@@ -29,48 +29,75 @@
   <link rel="stylesheet" href="/assets/site.css">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://codewafra.com/#website",
-        "name": "Code Wafra",
-        "alternateName": "كود وفرة",
-        "url": "https://codewafra.com/",
-        "inLanguage": ["ar", "en"]
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://codewafra.com/en/shein/#webpage",
-        "name": "S4T32 SHEIN Search Code and Observed Coupons | Code Wafra",
-        "description": "SHEIN codes 2026: S4T32 for new users and 8YPD64H for returning users, typed in the app search bar, plus the coupons observed in the 18 November 2026 recording and what we do not confirm.",
-        "url": "https://codewafra.com/en/shein/",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@id": "https://codewafra.com/#website"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://codewafra.com/#website",
+      "name": "Code Wafra",
+      "alternateName": "كود وفرة",
+      "url": "https://codewafra.com/",
+      "inLanguage": [
+        "ar",
+        "en"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://codewafra.com/en/shein/#webpage",
+      "name": "S4T32 SHEIN Search Code and Observed Coupons | Code Wafra",
+      "description": "SHEIN codes 2026: S4T32 for new users and 8YPD64H for returning users, typed in the app search bar, plus the coupons observed in the 18 November 2026 recording and what we do not confirm.",
+      "url": "https://codewafra.com/en/shein/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://codewafra.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://codewafra.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "S4T32: SHEIN app search, not a guaranteed fixed discount",
+          "item": "https://codewafra.com/en/shein/"
         }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://codewafra.com/en/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "S4T32: SHEIN app search, not a guaranteed fixed discount",
-            "item": "https://codewafra.com/en/shein/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where can I find the SHEIN code in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The page documents S4T32 as the entry point, typed in the SHEIN app search bar. The coupons that appear after it vary by country and account, so no single code is guaranteed everywhere."
           }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
+        },
+        {
+          "@type": "Question",
+          "name": "Does the code change every month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The campaigns that appear after the search change, which is why the last review date sits at the top of the page. The code itself has not changed in our documented tests; the coupons and their terms do."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I stack more than one code or coupon in one order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We have not documented a test that combines two codes. The page lists two codes for two different situations, a new account and a returning account. Where a coupon is available, its terms appear next to it in the app."
+          }
+        },
         {
           "@type": "Question",
           "name": "Where do I enter S4T32?",
@@ -152,9 +179,9 @@
           }
         }
       ]
-      }
-    ]
-  }
+    }
+  ]
+}
   </script>
   <script src="/assets/site.js" defer></script>
 
