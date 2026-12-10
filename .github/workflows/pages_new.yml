@@ -1,0 +1,21 @@
+name: pagesnew
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ ! -f scripts/pages_new.py ]; then echo "nothing to do"; exit 0; fi
+          python3 scripts/pages_new.py
+          rm -f scripts/pages_new.py .github/workflows/pages_new.yml
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "add Stylewe page (AR) with sitemap and llms entries" || true
+          git push || (git pull --rebase --autostash && git push)
