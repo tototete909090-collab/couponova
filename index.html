@@ -246,11 +246,11 @@
     .hsearch button { padding: 12px 20px; border-radius: 12px; border: 1px solid #3a3a3a; background: transparent; color: #c9c9c9; font-size: 15px; font-family: inherit; cursor: pointer; }
     .hsearch button:hover { border-color: #4C8DFF; color: #fff; }
     .hstore-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .hstore { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line, #2a2a2a); border-radius: 12px; background: #111; }
+    .hstore { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; row-gap: 4px; padding: 12px 14px; border: 1px solid var(--line, #2a2a2a); border-radius: 12px; background: #111; }
     .hstore-name { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
     .hstore-tag.ok { font-size: 11px; color: #2FBF71; border: 1px solid #2b6b45; border-radius: 999px; padding: 1px 7px; }
-    .hstore-codes { margin-inline-start: auto; display: flex; gap: 6px; }
-    .hstore-code { color: #F2C14E; font-weight: 900; letter-spacing: .04em; font-size: 13.5px; }
+    .hstore-code { color: #F2C14E; font-weight: 900; letter-spacing: .04em; font-size: 13.5px; cursor: pointer; }
+    .hstore-code.copied::after { content: " ✓"; color: #2FBF71; }
     .hstore-none { color: #7d7d7d; font-size: 12.5px; }
     .cta-row { margin-top: 18px; }
     .cta-link { display: inline-block; padding: 12px 22px; border-radius: 12px; border: 1px solid #3a3a3a; color: #e8e8e8; text-decoration: none; font-weight: 700; }
@@ -558,29 +558,29 @@ $('.cw-send').addEventListener('click',function(){
       <button type="submit">بحث</button>
     </form>
     <div class="hstore-grid">
-      <div class="hstore"><a class="hstore-name" href="/shein/">شي ان</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">S4T32</span> <span class="hstore-code" dir="ltr">8YPD64H</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/iherb/">آي هيرب</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">MJA7369</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/temu/">تيمو</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">rfb557552</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/eyewa/">Eyewa</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">AFF15</span> <span class="hstore-code" dir="ltr">22OFF</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/honor-uae/">HONOR الإمارات</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">AUAE50</span> <span class="hstore-code" dir="ltr">AUAE150</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/foot-locker/">Foot Locker</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">ADMFL10</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/the-luxury-closet/">The Luxury Closet</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">NEW10</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/bath-and-body-works-ae/">Bath &amp; Body Works</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">ADMIT10</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/the-deal-outlet/">The Deal Outlet</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">FIRST15</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/chicme/">ChicMe</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">VACAD12</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/noracora/">Noracora</a><span class="hstore-tag ok">كود متحقق</span><span class="hstore-codes"><span class="hstore-code" dir="ltr">10NC</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/aliexpress/">علي اكسبريس</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/hm/">H&amp;M</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/alibaba/">Alibaba</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#market">Lazada</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#fashion">Reebok</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#fashion">DKNY</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#fashion">Diesel</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#electronics">Acer</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#electronics">LG</a><span class="hstore-codes"><span class="hstore-none">عرض شراكة بدون كود</span></span></div>
+      <div class="hstore"><a class="hstore-name" href="/shein/">كود خصم شي ان</a><span class="hstore-code" data-copy="S4T32" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">S4T32</span> <span class="hstore-code" data-copy="8YPD64H" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">8YPD64H</span></div>
+      <div class="hstore"><a class="hstore-name" href="/iherb/">كود خصم آي هيرب</a><span class="hstore-code" data-copy="MJA7369" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">MJA7369</span></div>
+      <div class="hstore"><a class="hstore-name" href="/temu/">كود خصم تيمو</a><span class="hstore-code" data-copy="rfb557552" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">rfb557552</span></div>
+      <div class="hstore"><a class="hstore-name" href="/eyewa/">كود خصم Eyewa</a><span class="hstore-code" data-copy="AFF15" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AFF15</span> <span class="hstore-code" data-copy="22OFF" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">22OFF</span></div>
+      <div class="hstore"><a class="hstore-name" href="/honor-uae/">كود خصم HONOR الإمارات</a><span class="hstore-code" data-copy="AUAE50" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AUAE50</span> <span class="hstore-code" data-copy="AUAE150" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AUAE150</span></div>
+      <div class="hstore"><a class="hstore-name" href="/foot-locker/">كود خصم Foot Locker</a><span class="hstore-code" data-copy="ADMFL10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">ADMFL10</span></div>
+      <div class="hstore"><a class="hstore-name" href="/the-luxury-closet/">كود خصم The Luxury Closet</a><span class="hstore-code" data-copy="NEW10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">NEW10</span></div>
+      <div class="hstore"><a class="hstore-name" href="/bath-and-body-works-ae/">كود خصم Bath &amp; Body Works</a><span class="hstore-code" data-copy="ADMIT10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">ADMIT10</span></div>
+      <div class="hstore"><a class="hstore-name" href="/the-deal-outlet/">كود خصم The Deal Outlet</a><span class="hstore-code" data-copy="FIRST15" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">FIRST15</span></div>
+      <div class="hstore"><a class="hstore-name" href="/chicme/">كود خصم ChicMe</a><span class="hstore-code" data-copy="VACAD12" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">VACAD12</span></div>
+      <div class="hstore"><a class="hstore-name" href="/noracora/">كود خصم Noracora</a><span class="hstore-code" data-copy="10NC" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">10NC</span></div>
+      <div class="hstore"><a class="hstore-name" href="/aliexpress/">كود خصم علي اكسبريس</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
+      <div class="hstore"><a class="hstore-name" href="/hm/">كود خصم H&amp;M</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
+      <div class="hstore"><a class="hstore-name" href="/alibaba/">كود خصم Alibaba</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#market">كود خصم Lazada</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#fashion">كود خصم Reebok</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#fashion">كود خصم DKNY</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#fashion">كود خصم Diesel</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#electronics">كود خصم Acer</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#electronics">كود خصم LG</a><span class="hstore-none">بدون كود — عرض شراكة</span></div>
     </div>
     <div class="cta-row"><a class="cta-link" href="/codes/">الجدول الكامل: 68 متجر وعرض</a></div>
-    <p class="hstore-note">«كود متحقق» معناه إن الكود ده راجعناه ومكتوب تاريخ آخر تحقق في الجدول الكامل. «عرض شراكة بدون كود» معناه إن المتجر عنده برنامج شراكة متاح بس مفيش كود معلن منه، ومش بنكتب عليه أي كلمة تحقق.</p>
+    <p class="hstore-note">«كود خصم» معناه إن فيه كود بنوثقه أو عرض شراكة بلينك، وتاريخ آخر تحقق مكتوب في الجدول الكامل. و«بدون كود» معناها إن مفيش كود معلن عندنا دلوقتي، فبنكتب عرض الشراكة من غير وعد بكود.</p>
   </div>
 </section>
 
@@ -651,6 +651,18 @@ function done(){el.classList.add('is-copied');setTimeout(function(){el.classList
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(c).then(done,function(){})}
 else{var f=document.createElement('textarea');f.value=c;f.setAttribute('readonly','');f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);f.select();try{document.execCommand('copy');done()}catch(e){}f.remove()}}
 els.forEach(function(el){el.addEventListener('click',function(){copy(el)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copy(el)}})})})();
+</script>
+<script>
+document.querySelectorAll('.hstore-code[data-copy]').forEach(function(el){
+  function cp(){
+    var t=el.getAttribute('data-copy');
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t); }
+    else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    el.classList.add('copied'); setTimeout(function(){ el.classList.remove('copied'); },1400);
+  }
+  el.addEventListener('click', cp);
+  el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cp(); } });
+});
 </script>
 </body>
 </html>
