@@ -3,7 +3,10 @@
 from pathlib import Path
 from html import escape
 import json
+import re
+import subprocess
 import xml.etree.ElementTree as ET
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://codewafra.com/'
@@ -13,6 +16,25 @@ LISTING = next(item for item in DATA['coupons'] if item['code'] == DATA['primary
 CODE = escape(LISTING['code'])
 REVIEWED = DATA['lastReviewed']
 PAGE_UPDATED = '2026-11-16'
+TODAY = date.today().isoformat()
+
+
+def page_file(url):
+    """Repo path of the HTML file behind a sitemap URL."""
+    rel = url[len(BASE):] if url.startswith(BASE) else ''
+    if rel in ('', '/'):
+        return 'index.html'
+    return rel.rstrip('/') + '/index.html'
+
+
+def git_last_date(rel):
+    """Date of the last commit touching this file, or '' when unknown."""
+    try:
+        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', rel],
+                             cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip()
+    except Exception:
+        return ''
+    return out if re.fullmatch(r'\d{4}-\d{2}-\d{2}', out or '') else ''
 DESTINATION = escape(LISTING['destination'], quote=True)
 DATE_EVIDENCE = LISTING.get('dateEvidence', {})
 
@@ -258,11 +280,17 @@ tree = ET.parse(ROOT / 'sitemap.xml')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 for entry in tree.getroot().findall('s:url', ns):
     location = entry.find('s:loc', ns)
-    if location is not None and location.text in {BASE + route for route in modified}:
-        lastmod = entry.find('s:lastmod', ns)
-        if lastmod is None:
-            lastmod = ET.SubElement(entry, '{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
-        lastmod.text = PAGE_UPDATED
+    if location is None or not location.text:
+        continue
+    url = location.text.strip()
+    if url in {BASE + route for route in modified}:
+        stamp = TODAY
+    else:
+        stamp = git_last_date(page_file(url)) or PAGE_UPDATED
+    lastmod = entry.find('s:lastmod', ns)
+    if lastmod is None:
+        lastmod = ET.SubElement(entry, '{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod')
+    lastmod.text = stamp
 ET.indent(tree, space='  ')
 tree.write(ROOT / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 with (ROOT / 'sitemap.xml').open('ab') as handle:
