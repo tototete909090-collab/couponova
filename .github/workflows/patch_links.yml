@@ -1,0 +1,21 @@
+name: patchlinks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ ! -f scripts/patch_links.py ]; then echo "nothing to do"; exit 0; fi
+          python3 scripts/patch_links.py
+          rm -f scripts/patch_links.py .github/workflows/patch_links.yml
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "links: one AliExpress route, per-store homepage subids" || true
+          git push || (git pull --rebase --autostash && git push)
