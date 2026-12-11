@@ -279,6 +279,8 @@
     secs.forEach(function(s){ var vis=s.querySelectorAll('tbody tr:not([style*="none"])').length; s.style.display=vis?'':'none'; });
     nores.style.display=any?'none':'block';
   });
+  var qs=new URLSearchParams(location.search).get('q');
+  if(qs){ q.value=qs; q.dispatchEvent(new Event('input')); }
 })();
 </script>
 </main>
