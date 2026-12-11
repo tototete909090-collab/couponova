@@ -1,0 +1,21 @@
+name: patchenprices
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ ! -f scripts/patch_en_prices.py ]; then echo "nothing to do"; exit 0; fi
+          python3 scripts/patch_en_prices.py
+          rm -f scripts/patch_en_prices.py .github/workflows/patch_en_prices.yml
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "en: add Filmora, PDFelement and InVideo price tables" || true
+          git push || (git pull --rebase --autostash && git push)
