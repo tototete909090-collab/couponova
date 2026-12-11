@@ -1,0 +1,21 @@
+name: retouch4me
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ ! -f scripts/fix_retouch4me.py ]; then echo "nothing to do"; exit 0; fi
+          python3 scripts/fix_retouch4me.py
+          rm -f scripts/fix_retouch4me.py .github/workflows/fix_retouch4me.yml
+          git config user.name code-wafra-bot
+          git config user.email bot@codewafra.com
+          git add -A
+          git commit -m "retouch4me: wrap plugin lists in ltr span" || true
+          git push || (git pull --rebase --autostash && git push)
