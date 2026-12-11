@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""Build the approved S4T32 pages from data/coupons.json; no network or private media."""
+"""Build the approved S4T32 pages from data/coupons.json; no network or private media.
+
+WARNING: rebuilding pages overwrites the live HTML files for the routes below. Direct
+edits made to those HTML files (homepage, /shein/, /codes/, /contact/ ...) are NOT in
+this script's templates and would be lost. Run this only after the templates match the
+live pages.
+
+Safety: HTML pages are written only when the environment variable ALLOW_PAGE_REBUILD=1.
+Without it the script updates sitemap.xml only and exits.
+
+Sitemap dates come from `git log` per file. That needs a full history: with a shallow
+clone use `git fetch --unshallow` or checkout with fetch-depth: 0, otherwise every page
+reports the tip commit date.
+"""
+import os
 from pathlib import Path
 from html import escape
 import json
@@ -17,6 +31,9 @@ CODE = escape(LISTING['code'])
 REVIEWED = DATA['lastReviewed']
 PAGE_UPDATED = '2026-11-16'
 TODAY = date.today().isoformat()
+# HTML is written only when this is set; the default run is sitemap-only.
+ALLOW_PAGE_REBUILD = os.environ.get('ALLOW_PAGE_REBUILD') == '1'
+rebuilt = []
 
 
 def page_file(url):
@@ -211,9 +228,12 @@ def page(route, lang, title, description, heading, intro, content, alternate=Non
 </html>
 '''
     html = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
+    if not ALLOW_PAGE_REBUILD:
+        return route
     target = ROOT / route / 'index.html'
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html, encoding='utf-8')
+    rebuilt.append(route)
     return route
 
 
@@ -283,7 +303,7 @@ for entry in tree.getroot().findall('s:url', ns):
     if location is None or not location.text:
         continue
     url = location.text.strip()
-    if url in {BASE + route for route in modified}:
+    if url in {BASE + route for route in rebuilt}:
         stamp = TODAY
     else:
         stamp = git_last_date(page_file(url)) or PAGE_UPDATED
@@ -295,4 +315,9 @@ ET.indent(tree, space='  ')
 tree.write(ROOT / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 with (ROOT / 'sitemap.xml').open('ab') as handle:
     handle.write(b'\n')
-print('Built', len(modified), 'approved pages. Retained all sitemap URLs.')
+if ALLOW_PAGE_REBUILD:
+    print('Rebuilt', len(rebuilt), 'pages. Updated sitemap lastmod. Retained all sitemap URLs.')
+else:
+    print('PAGE REBUILD SKIPPED (ALLOW_PAGE_REBUILD is not 1). No HTML was written.')
+    print('Updated sitemap lastmod only. Retained all sitemap URLs:', tree.getroot().findall('s:url', ns).__len__())
+    print('Set ALLOW_PAGE_REBUILD=1 only after the templates match the live pages.')
