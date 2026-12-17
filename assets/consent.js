@@ -1,10 +1,11 @@
-/* Code Wafra measurement consent.
-   Consent Mode v2: the Google tag loads on every page view, but Google only receives
-   cookieless, consent-denied pings until the visitor accepts. Cookies follow consent. */
+/* Code Wafra: consent-gated analytics and limited YouTube attribution. */
 (function () {
   "use strict";
-  var TAG_ID = "G-2K5VH08D0T"; /* replaced with the confirmed G- ID at publish */
-  var KEY = "cw-consent-v1";
+  var TAG_ID = "G-2K5VH08D0T";
+  var KEY = "cw-consent-v2";
+  var disabled = "ga-disable-" + TAG_ID;
+  var started = false;
+  var choice = null;
   var isEN = /^\/en(\/|$)/.test(location.pathname);
 
   var T = isEN ? {
@@ -19,69 +20,125 @@
     more: "الخصوصية"
   };
 
-  function read() {
-    try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; }
+  // Allow only our own YouTube link labels, never arbitrary URL values.
+  function videoCampaign(params) {
+    function once(key) {
+      var values = params.getAll(key);
+      return values.length === 1 ? values[0] : "";
+    }
+    var campaign = once("utm_campaign");
+    var video = once("utm_content");
+    if (once("utm_source") !== "youtube" || once("utm_medium") !== "video" ||
+        !/^(wafra-ar|wafra-en)$/.test(campaign) || !/^v[0-9]{3}$/.test(video)) return {};
+    return { campaign_source: "youtube", campaign_medium: "video",
+      campaign_name: campaign, campaign_content: video };
   }
-  function write(choice) {
-    try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, ts: new Date().toISOString() })); } catch (e) {}
+  var initialURL = new URL(location.href);
+  var campaign = videoCampaign(initialURL.searchParams);
+
+  function read() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      return saved && (saved.choice === "accepted" || saved.choice === "rejected") ? saved.choice : null;
+    } catch (e) { return null; }
+  }
+  function write(value) {
+    choice = value;
+    try { localStorage.setItem(KEY, JSON.stringify({ choice: value })); return true; }
+    catch (e) { return false; }
   }
   function deleteAnalyticsCookies() {
-    var names = ["_ga"];
-    (document.cookie.match(/_ga[^=;]*/g) || []).forEach(function (n) { names.push(n.trim()); });
-    names.forEach(function (n) {
-      ["", "; domain=" + location.hostname, "; domain=." + location.hostname].forEach(function (d) {
-        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+    document.cookie.split(";").forEach(function (part) {
+      var name = part.split("=")[0].trim();
+      if (!/^_ga(?:_[A-Za-z0-9]+)?$/.test(name)) return;
+      ["", "; domain=" + location.hostname, "; domain=." + location.hostname].forEach(function (domain) {
+        document.cookie = name + "=; Max-Age=0; path=/" + domain;
       });
     });
   }
-  /* strip the entire query and fragment from the address bar BEFORE loading the tag,
-     so no event can carry link additions (any value could contain personal data).
-     Cost: campaign-level (utm) attribution is lost; visit sources remain visible
-     as referring site names (e.g. google.com, instagram.com) via strict-origin. */
-  try {
-    if (location.search || location.hash) {
-      history.replaceState(null, "", location.pathname);
-    }
-  } catch (e) {}
-
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  window.gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied",
-    wait_for_update: 500
-  });
-  (function () {
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + TAG_ID;
-    document.head.appendChild(s);
-  })();
-  window.gtag("js", new Date());
-  window.gtag("config", TAG_ID);
-
-  function applyConsent(granted) {
-    var v = granted ? "granted" : "denied";
-    window.gtag("consent", "update", {
-      ad_storage: v,
-      ad_user_data: v,
-      ad_personalization: v,
-      analytics_storage: v
+  function referrerOrigin() {
+    try {
+      var referrer = new URL(document.referrer);
+      return /^(https?):$/.test(referrer.protocol) ? referrer.origin + "/" : "";
+    } catch (e) { return ""; }
+  }
+  function start() {
+    if (started || choice !== "accepted") return;
+    // Clean the document URL for the tag, even if it uses values outside the page view.
+    // Keep only real section IDs from this page, never arbitrary fragments.
+    var fragment = location.hash;
+    try { if (!document.getElementById(decodeURIComponent(fragment.slice(1)))) fragment = ""; }
+    catch (e) { fragment = ""; }
+    var cleanURL = location.pathname + fragment;
+    try {
+      if (location.search || location.hash !== fragment) history.replaceState(history.state, "", cleanURL);
+    } catch (e) { return; } // do not send the original URL as a fallback
+    started = true;
+    window[disabled] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+      analytics_storage: "granted"
     });
+    window.gtag("js", new Date());
+    window.gtag("config", TAG_ID, Object.assign({
+      page_location: location.origin + location.pathname,
+      page_referrer: referrerOrigin(),
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    }, campaign));
+    var script = document.createElement("script");
+    script.async = true;
+    script.referrerPolicy = "no-referrer";
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + TAG_ID;
+    document.head.appendChild(script);
   }
-  function withdraw() {
-    /* consent stays denied, so Google keeps only cookieless pings; cookies are removed */
+  function dismissBanner() {
+    var box = document.getElementById("cwConsent");
+    if (box) box.remove();
+  }
+  function stop() {
+    // Use the GA opt-out switch, not a consent-update ping.
+    window[disabled] = true;
     deleteAnalyticsCookies();
-    write("rejected");
-    applyConsent(false);
   }
-  window.cwConsentWithdraw = withdraw;
-  window.cwConsentAccept = function () { write("accepted"); applyConsent(true); };
+  window.cwConsentWithdraw = function () {
+    stop();
+    var saved = write("rejected");
+    dismissBanner();
+    if (started && saved) location.reload();
+    return saved;
+  };
+  window.cwConsentAccept = function () {
+    var saved = write("accepted");
+    start();
+    dismissBanner();
+    return saved;
+  };
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted && started && read() !== "accepted") {
+      stop();
+      location.reload();
+    }
+  });
+  window.addEventListener("storage", function (event) {
+    if (event.key !== KEY && event.key !== null) return;
+    if (read() !== "accepted") {
+      choice = read();
+      stop();
+      if (started) location.reload();
+      else if (!choice && document.readyState !== "loading") banner();
+      else if (choice) dismissBanner();
+    } else {
+      choice = "accepted";
+      dismissBanner();
+      // Another tab can suppress the banner, but only this tab's visit or choice starts its tag.
+    }
+  });
 
   function banner() {
-    if (read()) return;
+    if (choice || document.getElementById("cwConsent")) return;
     var css = document.createElement("style");
     css.textContent =
       "#cwConsent{position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#15181c;color:#eee;" +
@@ -110,16 +167,16 @@
     var no = document.createElement("button");
     no.type = "button";
     no.textContent = T.reject;
-    ok.addEventListener("click", function () { write("accepted"); applyConsent(true); box.remove(); });
-    no.addEventListener("click", function () { write("rejected"); applyConsent(false); deleteAnalyticsCookies(); box.remove(); });
+    ok.addEventListener("click", window.cwConsentAccept);
+    no.addEventListener("click", window.cwConsentWithdraw);
     row.appendChild(p); row.appendChild(no); row.appendChild(ok);
     box.appendChild(row);
     document.body.appendChild(box);
   }
 
-  var c = read();
-  if (c && c.choice === "accepted") applyConsent(true);
-  else if (c && c.choice === "rejected") applyConsent(false);
+  choice = read();
+  if (choice === "accepted") start();
+  else stop();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", banner);
   } else { banner(); }
