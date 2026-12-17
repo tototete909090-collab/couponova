@@ -40,13 +40,14 @@
 
     <h2>Visit measurement with Google Analytics</h2>
     <p>This site uses Google Analytics to understand how visitors use it, such as pages visited, visit duration, device type, and approximate country. The service works through cookies and processes data under Google's privacy policy.</p>
-    <p>We do not send this service names, phone numbers, or account details. Because the link you arrive through can carry additions after the question mark, we remove all of these additions before measuring because any value in them could carry personal data, and we send the external visit source as the general site name only (like google.com or instagram.com) without its link details; visit sources stay recognizable in general, without tracking individual campaign details.</p>
+    <p>We do not send URL parameters or referring page details to Analytics. Only after consent, if you arrive through one of our tagged YouTube links, we send fixed labels for the source, channel and video number to distinguish visits. We do not send other URL values. We send only the referring site origin, not its path or parameters.</p>
 
     <h2>Your choice comes first</h2>
     <p>Measurement tools load only after you choose "Accept" on the bar shown at the bottom of the page. Choosing "Reject" prevents them from loading, and every page stays available either way.</p>
+    <p>We added measurement for our YouTube links, so we ask for your choice again. We do not use this consent to personalize ads.</p>
     <p>You can change your decision at any time with the button below; withdrawing consent stops any further measurement and deletes existing measurement cookies:</p>
-    <p><button type="button" class="button" onclick="cwConsentWithdraw(); this.textContent='Consent withdrawn';">Withdraw measurement consent</button>
-    <button type="button" class="button" onclick="cwConsentAccept(); this.textContent='Measurement enabled';">Accept measurement</button></p>
+    <p><button type="button" class="button" onclick="this.textContent=cwConsentWithdraw() ? 'Consent withdrawn' : 'Could not save your choice in this browser';">Withdraw measurement consent</button>
+    <button type="button" class="button" onclick="this.textContent=cwConsentAccept() ? 'Measurement enabled' : 'Could not save your choice in this browser';">Accept measurement</button></p>
     <p>You can also disable cookies entirely in your browser settings.</p>
 
     <h2>Privacy contact</h2>
