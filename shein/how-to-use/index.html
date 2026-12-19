@@ -33,6 +33,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    #coupon-explainer-video {
+      max-width: 620px;
+      margin: 24px auto;
+      padding: 18px;
+      border: 1px solid #303030;
+      border-radius: 15px;
+      background: #090909;
+    }
+    #coupon-explainer-video h3 { text-align: center; margin: 0 0 15px; }
+    #coupon-explainer-video video {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      margin: 15px auto;
+      border-radius: 12px;
+      background: #000;
+    }
+    #coupon-explainer-video .shein-video-link {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      color: #f2c94c;
+      text-decoration: underline;
+    }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -231,6 +258,15 @@
           <p>استخدم القسيمة المؤهلة وفق تعليماتها، وتأكد من ظهور مبلغ خصمها في ملخص الطلب.</p>
         </li>
       </ol>
+
+      <article class="shein-video-card" id="coupon-explainer-video">
+        <h3>كيف تستخدم القسيمة؟</h3>
+        <video controls playsinline preload="metadata" width="720" height="1280" aria-label="كيف تستخدم القسيمة؟">
+          <source src="/assets/evidence/wafra-shein-how-to-use-search.mp4" type="video/mp4">
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+        <a class="shein-video-link" href="https://youtube.com/shorts/avU4PVCSExE" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </article>
     </div>
   </section>
 
