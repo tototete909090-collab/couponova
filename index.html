@@ -172,7 +172,7 @@
 .code-pair-box,.code-pair .code-pair-box{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;text-align:right}
 .code-pair-label{margin:0;font-size:.9rem;line-height:1.4}
 .code-pair-code{margin:0;text-align:left;font-size:clamp(1.5rem,3vw,2rem);white-space:nowrap}
-.hero-code-chip[data-code]{cursor:pointer}.hero-code-chip.is-copied{filter:brightness(1.2)}
+.hero-code-chip[data-catalog-copy-code]{cursor:pointer}.hero-code-chip.is-copied{filter:brightness(1.2)}
 @media (max-width:560px){.code-pair-box,.code-pair .code-pair-box{display:flex;padding:10px 14px}.code-pair-label{font-size:.85rem}.code-pair-code{text-align:left;font-size:1.6rem}}
 .code-pair{align-items:start}.code-pair-item{display:flex;flex-direction:column;gap:8px;min-width:0}
 .code-pair-note{margin:0;padding:0 6px;font-size:.85rem;line-height:1.7;color:#fff;opacity:.85;text-align:right}
@@ -244,7 +244,7 @@
 <meta name="Impact-site-verification" value="74759ef7-0924-4c3f-9d0d-20336f454527">
   <style>
     .hsearch { display: flex; gap: 8px; margin: 14px 0 18px; max-width: 560px; }
-    .hsearch input { flex: 1; padding: 12px 15px; border-radius: 12px; border: 1px solid #444; background: #161616; color: #fff; font-size: 15px; font-family: inherit; }
+    .hsearch input { flex: 1; min-width: 0; padding: 12px 15px; border-radius: 12px; border: 1px solid #444; background: #161616; color: #fff; font-size: 15px; font-family: inherit; }
     .hsearch input::placeholder { color: #9A9A9A; }
     .hsearch button { padding: 12px 20px; border-radius: 12px; border: 1px solid #3a3a3a; background: transparent; color: #c9c9c9; font-size: 15px; font-family: inherit; cursor: pointer; }
     .hsearch button:hover { border-color: #4C8DFF; color: #fff; }
@@ -269,6 +269,8 @@
     .store-btn-copy:hover, .store-btn-copy:focus-visible { border-color: #4C8DFF; color: #fff; }
     @media (max-width: 720px) { .hstore-grid { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="/assets/catalog.css">
+  <script src="/assets/catalog.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -301,14 +303,14 @@
         <div class="code-pair-item">
           <div class="code-pair-box">
             <span class="code-pair-label">كود خصم المستخدم الجديد</span>
-            <strong class="code-pair-code" dir="ltr" role="button" tabindex="0" data-code="S4T32" aria-label="انسخ الرمز S4T32">S4T32</strong>
+            <strong class="code-pair-code" dir="ltr" role="button" tabindex="0" data-catalog-copy-code="S4T32" aria-label="انسخ الرمز S4T32">S4T32</strong>
           </div>
           <p class="code-pair-note">للمستخدم الجديد — افتح حساب جديد في شي ان، واكتبه في شريط البحث داخل التطبيق.</p>
         </div>
         <div class="code-pair-item">
           <div class="code-pair-box">
             <span class="code-pair-label">كود خصم المستخدم العائد</span>
-            <strong class="code-pair-code" dir="ltr" role="button" tabindex="0" data-code="8YPD64H" aria-label="انسخ الرمز 8YPD64H">8YPD64H</strong>
+            <strong class="code-pair-code" dir="ltr" role="button" tabindex="0" data-catalog-copy-code="8YPD64H" aria-label="انسخ الرمز 8YPD64H">8YPD64H</strong>
           </div>
           <p class="code-pair-note">للمستخدم العائد — اكتب 8YPD64H في شريط البحث، تظهر لك العروضات، اطلب من القائمة التي ظهرت لك حتى تستفيد من الخصم.</p>
         </div>
@@ -498,41 +500,42 @@ $('.cw-send').addEventListener('click',function(){
   <div class="container">
     <h2>المتاجر: أول 28 متجر</h2>
     <p class="codes-sub">أكواد المتاجر التي نتابعها، في مكان واحد. اضغط على الكود لنسخه. ولو عايز الشرح الكامل لرمز شي ان وشروطه، فهو في صفحة <a href="/shein/">كود خصم شي ان</a>.</p>
-    <form class="hsearch" action="/codes/" method="get" role="search">
-      <input type="search" name="q" placeholder="ابحث باسم المتجر…" aria-label="ابحث باسم المتجر">
+    <form class="hsearch" action="/codes/" method="get" role="search" data-catalog-home>
+      <input type="search" name="q" placeholder="ابحث باسم المتجر…" aria-label="ابحث باسم المتجر" data-catalog-search aria-controls="home-stores">
       <button type="submit">بحث</button>
     </form>
-    <div class="hstore-grid">
-      <div class="hstore"><a class="hstore-name" href="/shein/">كود خصم شي ان</a><span class="hstore-code" data-copy="S4T32" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">S4T32</span> <span class="hstore-code" data-copy="8YPD64H" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">8YPD64H</span></div>
-      <div class="hstore"><a class="hstore-name" href="/iherb/">كود خصم آي هيرب</a><span class="hstore-code" data-copy="MJA7369" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">MJA7369</span></div>
-      <div class="hstore"><a class="hstore-name" href="/temu/">كود خصم تيمو</a><span class="hstore-code" data-copy="rfb557552" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">rfb557552</span></div>
-      <div class="hstore"><a class="hstore-name" href="/eyewa/">كود خصم Eyewa</a><span class="hstore-code" data-copy="AFF15" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AFF15</span> <span class="hstore-code" data-copy="22OFF" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">22OFF</span></div>
-      <div class="hstore"><a class="hstore-name" href="/honor-uae/">كود خصم HONOR الإمارات</a><span class="hstore-code" data-copy="AUAE50" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AUAE50</span> <span class="hstore-code" data-copy="AUAE150" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AUAE150</span></div>
-      <div class="hstore"><a class="hstore-name" href="/foot-locker/">كود خصم Foot Locker</a><span class="hstore-code" data-copy="ADMFL10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">ADMFL10</span></div>
-      <div class="hstore"><a class="hstore-name" href="/the-luxury-closet/">كود خصم The Luxury Closet</a><span class="hstore-code" data-copy="NEW10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">NEW10</span></div>
-      <div class="hstore"><a class="hstore-name" href="/bath-and-body-works-ae/">كود خصم Bath &amp; Body Works</a><span class="hstore-code" data-copy="ADMIT10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">ADMIT10</span></div>
-      <div class="hstore"><a class="hstore-name" href="/the-deal-outlet/">كود خصم The Deal Outlet</a><span class="hstore-code" data-copy="FIRST15" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">FIRST15</span></div>
-      <div class="hstore"><a class="hstore-name" href="/chicme/">كود خصم ChicMe</a><span class="hstore-code" data-copy="VACAD12" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">VACAD12</span></div>
-      <div class="hstore"><a class="hstore-name" href="/noracora/">كود خصم Noracora</a><span class="hstore-code" data-copy="10NC" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">10NC</span></div>
+    <p class="catalog-search-status" data-catalog-status role="status"></p>
+    <div class="hstore-grid" id="home-stores">
+      <div class="hstore"><a class="hstore-name" href="/shein/">كود خصم شي ان</a><span class="hstore-code" data-catalog-copy-code="S4T32" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">S4T32</span> <span class="hstore-code" data-catalog-copy-code="8YPD64H" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">8YPD64H</span></div>
+      <div class="hstore"><a class="hstore-name" href="/iherb/">كود خصم آي هيرب</a><span class="hstore-code" data-catalog-copy-code="MJA7369" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">MJA7369</span></div>
+      <div class="hstore"><a class="hstore-name" href="/temu/">كود خصم تيمو</a><span class="hstore-code" data-catalog-copy-code="rfb557552" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">rfb557552</span></div>
+      <div class="hstore"><a class="hstore-name" href="/eyewa/">كود خصم Eyewa</a><span class="hstore-code" data-catalog-copy-code="AFF15" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AFF15</span> <span class="hstore-code" data-catalog-copy-code="22OFF" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">22OFF</span></div>
+      <div class="hstore"><a class="hstore-name" href="/honor-uae/">كود خصم HONOR الإمارات</a><span class="hstore-code" data-catalog-copy-code="AUAE50" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AUAE50</span> <span class="hstore-code" data-catalog-copy-code="AUAE150" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">AUAE150</span></div>
+      <div class="hstore"><a class="hstore-name" href="/foot-locker/">كود خصم Foot Locker</a><span class="hstore-code" data-catalog-copy-code="ADMFL10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">ADMFL10</span></div>
+      <div class="hstore"><a class="hstore-name" href="/the-luxury-closet/">كود خصم The Luxury Closet</a><span class="hstore-code" data-catalog-copy-code="NEW10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">NEW10</span></div>
+      <div class="hstore"><a class="hstore-name" href="/bath-and-body-works-ae/">كود خصم Bath &amp; Body Works</a><span class="hstore-code" data-catalog-copy-code="ADMIT10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">ADMIT10</span></div>
+      <div class="hstore"><a class="hstore-name" href="/the-deal-outlet/">كود خصم The Deal Outlet</a><span class="hstore-code" data-catalog-copy-code="FIRST15" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">FIRST15</span></div>
+      <div class="hstore"><a class="hstore-name" href="/chicme/">كود خصم ChicMe</a><span class="hstore-code" data-catalog-copy-code="VACAD12" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">VACAD12</span></div>
+      <div class="hstore"><a class="hstore-name" href="/noracora/">كود خصم Noracora</a><span class="hstore-code" data-catalog-copy-code="10NC" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">10NC</span></div>
       <div class="hstore"><a class="hstore-name" href="/aliexpress/">كود خصم علي اكسبريس</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
-      <div class="hstore"><a class="hstore-name" href="/hm/">كود خصم H&amp;M</a><span class="hstore-code" data-copy="ADMIT10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">ADMIT10</span></div>
-      <div class="hstore"><a class="hstore-name" href="/alibaba/">كود خصم Alibaba</a><span class="hstore-code" data-copy="HH12" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">HH12</span></div>
+      <div class="hstore"><a class="hstore-name" href="/hm/">كود خصم H&amp;M</a><span class="hstore-code" data-catalog-copy-code="ADMIT10" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">ADMIT10</span></div>
+      <div class="hstore"><a class="hstore-name" href="/alibaba/">كود خصم Alibaba</a><span class="hstore-code" data-catalog-copy-code="HH12" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">HH12</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#market">كود خصم Lazada</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#fashion">كود خصم Reebok</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#fashion">كود خصم DKNY</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#fashion">كود خصم Diesel</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#electronics">كود خصم Acer</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#electronics">كود خصم LG</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
-      <div class="hstore"><a class="hstore-name" href="/noon/">كود خصم noon</a><span class="hstore-code" data-copy="XJKKV" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">XJKKV</span></div>
+      <div class="hstore"><a class="hstore-name" href="/noon/">كود خصم noon</a><span class="hstore-code" data-catalog-copy-code="XJKKV" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">XJKKV</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#tools">كود خصم AOMEI</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#tools">كود خصم Gamesporium</a><span class="hstore-code" data-copy="WINTERSALE" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">WINTERSALE</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#tools">كود خصم Gamesporium</a><span class="hstore-code" data-catalog-copy-code="WINTERSALE" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">WINTERSALE</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#tools">كود خصم CCleaner</a><span class="hstore-none">لا يوجد كود خصم؛ الرابط يفتح الموقع</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#tools">كود خصم TurboVPN</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#electronics">كود خصم Gshopper</a><span class="hstore-code" data-copy="5gshopper" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">5gshopper</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#electronics">كود خصم Gshopper</a><span class="hstore-code" data-catalog-copy-code="5gshopper" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">5gshopper</span></div>
       <div class="hstore"><a class="hstore-name" href="/codes/#electronics">كود خصم Harfington</a><span class="hstore-none">اضغط الرابط لتحصل على الخصم</span></div>
-      <div class="hstore"><a class="hstore-name" href="/codes/#fashion">كود خصم Nadula</a><span class="hstore-code" data-copy="NL5" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">NL5</span></div>
+      <div class="hstore"><a class="hstore-name" href="/codes/#fashion">كود خصم Nadula</a><span class="hstore-code" data-catalog-copy-code="NL5" role="button" tabindex="0" dir="ltr" title="اضغط لنسخ الكود">NL5</span></div>
     </div>
-    <div class="cta-row"><a class="cta-link" href="/codes/">الجدول الكامل: 77 متجرًا و84 عرضًا</a></div>
+    <div class="cta-row"><a class="cta-link" href="/codes/" data-catalog-next>عرض دليل المتاجر الكامل</a></div>
     <p class="hstore-note">«كود خصم» معناه إن فيه كود بنوثقه، وتاريخ آخر تحقق مكتوب في الجدول الكامل. والصفوف اللي فيها «اضغط الرابط لتحصل على الخصم» معناها إن مفيش كود معلن عندنا دلوقتي، فالخصم بيجي من رابط الشراكة نفسه.</p>
   </div>
 </section>
@@ -581,25 +584,5 @@ $('.cw-send').addEventListener('click',function(){
   </div>
 <p class="small-text footer-note">آخر تحديث: 11 ديسمبر 2026 · قد يحصل الموقع على عمولة عند استخدام بعض الروابط المرشدة، دون أي تكلفة إضافية عليك · العروض والقسائم قد تتغير أو تنتهي دون إشعار، وما يظهر في صفحة الدفع هو المرجع · <a href="/editorial-policy/">كيف نتحقق وما لا نؤكده</a></p></footer>
 
-<script id="code-pair-js">
-(function(){var els=document.querySelectorAll('[data-code]');
-function copy(el){var c=el.getAttribute('data-code');
-function done(){el.classList.add('is-copied');setTimeout(function(){el.classList.remove('is-copied')},1200)}
-if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(c).then(done,function(){})}
-else{var f=document.createElement('textarea');f.value=c;f.setAttribute('readonly','');f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);f.select();try{document.execCommand('copy');done()}catch(e){}f.remove()}}
-els.forEach(function(el){el.addEventListener('click',function(){copy(el)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copy(el)}})})})();
-</script>
-<script>
-document.querySelectorAll('.hstore-code[data-copy]').forEach(function(el){
-  function cp(){
-    var t=el.getAttribute('data-copy');
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t); }
-    else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-    el.classList.add('copied'); setTimeout(function(){ el.classList.remove('copied'); },1400);
-  }
-  el.addEventListener('click', cp);
-  el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); cp(); } });
-});
-</script>
 </body>
 </html>
