@@ -1,0 +1,33 @@
+[data-catalog-home] ~ .hstore-grid > [hidden],
+[data-catalog-next][hidden],
+section.cat[hidden], section.codes-hub[hidden],
+table.codes tr[hidden], .code-row[hidden] { display: none !important; }
+
+.catalog-search-status { margin: 8px 0 0; color: var(--muted, #bbb); font-size: 0.925rem; }
+.catalog-search-status:empty { margin: 0; }
+[data-catalog-copy-code]:focus-visible, [data-catalog-copy-link]:focus-visible,
+[data-catalog-search]:focus-visible, [data-catalog-next]:focus-visible {
+  outline: 2px solid #f2c14e;
+  outline-offset: 3px;
+}
+.catalog-copy-feedback {
+  color: #bfe9cd;
+  font-size: .82rem;
+  line-height: 1.5;
+  font-weight: 600;
+  white-space: normal;
+}
+.catalog-copy-feedback[data-copy-failed] { color: #ffdc9e; }
+.catalog-copy-feedback input {
+  box-sizing: border-box;
+  display: block;
+  max-inline-size: 100%;
+  inline-size: 12rem;
+  margin: 4px 0 0;
+  color: #fff;
+  background: #222;
+  border: 1px solid #777;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+.codes-wrap:focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
