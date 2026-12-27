@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://codewafra.com/'
 PREFIX = '/'
-GENERATED = ['index.html', 'en/index.html', 'en/shein/index.html', 'shein/index.html', 'shein/how-to-use/index.html', 'shein/new-user-code/index.html', 'editorial-policy/index.html']
+GENERATED = ['index.html', 'en/index.html', 'en/shein/index.html', 'shein/index.html', 'shein/how-to-use/index.html', 'en/shein/how-to-use/index.html', 'shein/new-user-code/index.html', 'en/shein/new-user-code/index.html', 'editorial-policy/index.html']
 
 class Page(HTMLParser):
     def __init__(self):
@@ -80,7 +80,10 @@ for name in GENERATED:
     assert p.description and len(p.canonical) == 1, name
     expected = BASE + (name[:-10] if name.endswith('index.html') else name)
     assert p.canonical[0] == expected, (name, p.canonical, expected)
-    assert p.copies == (['S4T32'] if name != 'editorial-policy/index.html' else []), (name, p.copies)
+    # Pages now list many store codes; the SHEIN code must be present and
+    # every copy target non-empty. The editorial policy page lists no codes.
+    assert all(p.copies), (name, p.copies)
+    assert p.copies == [] if name == 'editorial-policy/index.html' else 'S4T32' in p.copies, (name, p.copies)
     for url in p.links:
         u = urlparse(url)
         if u.scheme in ['data', 'mailto', 'tel']: continue
@@ -101,11 +104,14 @@ for name in GENERATED:
 for url, p in pages.items():
     if p.lang in ['ar', 'en'] and ('en' if p.lang == 'ar' else 'ar') in p.alternates:
         other = p.alternates['en' if p.lang == 'ar' else 'ar']
+        assert other in pages, (url, other)
         assert pages[other].alternates[p.lang] == url, (url, other)
         assert pages[other].alternates['x-default'] == p.alternates['x-default']
 
 urls = [loc.text for loc in ET.parse(ROOT / 'sitemap.xml').getroot().findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls) == 9 and len(set(urls)) == 9
+# The site has grown well past the original nine pages (190 at last count);
+# require uniqueness and no accidental mass deletion instead of a fixed total.
+assert len(urls) == len(set(urls)) and len(urls) >= 190, len(urls)
 assert all(url.startswith(BASE) and '/couponova/' not in url and file_for_url(url).exists() for url in urls)
 for url in urls:
     p = Page(); p.feed(file_for_url(url).read_text())
@@ -144,4 +150,4 @@ for filename in ['google2c23bd2d5c0b31da.html', 'googlebfdc6b4f70c32d24.html', '
     assert (ROOT / filename).exists(), filename
 for filename in ['google2c23bd2d5c0b31da (8).html', 'google2c23bd2d5c0b31da .html']:
     assert not (ROOT / filename).exists(), filename
-print('PASS data, reciprocal hreflang, nine sitemap URLs and verification file retained')
+print(f'PASS data, reciprocal hreflang, {len(urls)} sitemap URLs and verification file retained')
