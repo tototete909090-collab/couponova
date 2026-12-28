@@ -72,9 +72,37 @@ def conditions(lang):
         p, minimum, cap = coupon['discountPercent'], coupon['minimumSpend'], coupon['maximumDiscount']
         cells = [f'{p}% عند استخدام القسيمة المؤهلة', f'أكثر من {minimum} ريالًا', f'{cap} ريالًا', 'مستخدم جديد فقط · منتجات مختارة'] if ar else [f'{p}% with the eligible coupon', f'More than SAR {minimum}', f'SAR {cap}', 'New users only · Selected products']
         rows.append('<tr>' + ''.join(f'<td>{escape(cell)}</td>' for cell in cells) + '</tr>')
-    caption = 'قسائم ظهرت في فيديو صاحب الموقع، وليست عروضًا مؤكدة الآن' if ar else 'Coupons seen in the owner’s video, not confirmed current offers'
+    caption = 'قسائم بالريال ظهرت في مقطع السعودية قبل إدخال الرمز؛ لا ننسبها إلى S4T32' if ar else 'SAR-denominated coupons appeared in the Saudi segment before code entry; not attributed to S4T32'
     expiry = 'ظهرت عبارة «تنتهي في 1 يوم» وقت التصوير. لا نعرف تاريخ انتهاء مطلقًا، ولا نؤكد توفر هذه القسائم الآن.' if ar else 'The recording showed “expires in 1 day”. No absolute expiry date is known, and these coupons are not confirmed available now.'
     return f'''<div class="terms-wrap"><table class="terms-table"><caption>{caption}</caption><thead><tr>{''.join(f'<th scope="col">{heading}</th>' for heading in headings)}</tr></thead><tbody>{''.join(rows)}</tbody></table></div><p class="small-text muted">{expiry}</p>'''
+
+
+def latest_test_summary(lang):
+    ar = lang == 'ar'
+    test = DATA['latestTest']
+    coupons = test['unusedListCouponsAfter']
+    currency = escape(test['currency'])
+    tested_at = test['testedAt']
+    date_ar = {'2026-12-28': '28 ديسمبر 2026'}.get(tested_at, tested_at)
+    date_en = {'2026-12-28': '28 December 2026'}.get(tested_at, tested_at)
+    headings = ['الخصم الظاهر', 'الحد الأدنى للطلب', 'سقف الخصم', 'الأهلية الظاهرة'] if ar else ['Observed discount', 'Minimum order', 'Discount cap', 'Displayed eligibility']
+    rows = []
+    for coupon in coupons:
+        percent = escape(str(coupon['discountPercent'])) + '%'
+        minimum = escape(str(coupon['minimumSpend']))
+        cap = escape(str(coupon['maximumDiscount']))
+        operator = 'أكثر من' if coupon.get('minimumSpendOperator') == '>' else 'على الأقل'
+        operator_en = 'More than' if coupon.get('minimumSpendOperator') == '>' else 'At least'
+        minimum_cell = f'{operator} <bdi dir="ltr">{currency}{minimum}</bdi>' if ar else f'{operator_en} {currency}{minimum}'
+        cap_cell = f'<bdi dir="ltr">{currency}{cap}</bdi>' if ar else f'{currency}{cap}'
+        eligibility = 'مستخدم جديد فقط · منتجات مختارة' if ar else 'New users only · selected products'
+        rows.append(f'<tr><td>{percent}</td><td>{minimum_cell}</td><td>{cap_cell}</td><td>{eligibility}</td></tr>')
+    caption = f'قائمة القسائم غير المستخدمة بعد اختبار الإمارات، {date_ar}؛ لا نؤكد توفرها الآن' if ar else f'Unused-coupons list after the UAE test on {date_en}; current availability is unconfirmed'
+    intro = 'في اختبار على حساب واحد بالإمارات، عرضت نافذة الاستلام قسيمتين؛ ثم ظهرت أربع قسائم في قائمة غير المستخدمة. الجدول يلخص ما ظهر في القائمة، ولا يثبت أن كل قسيمة نتجت عن الرمز أو أن أياً منها سيُخصم في السلة.' if ar else 'In one UAE account test, the receipt popup showed two coupons; the unused-coupons list then showed four entries. The table records what appeared in that list—it does not prove that every entry resulted from the code or that any discount was applied to a cart.'
+    note = f'هذه ملاحظات من اختبار الإمارات بتاريخ {date_ar}، وليست عروضاً مؤكدة حالياً. ظهور القسيمة لا يثبت أهلية حسابك أو تطبيق الخصم في السلة أو إتمام شراء.' if ar else f'These are observations from one UAE test on {date_en}, not offers confirmed as available now. Seeing a coupon does not establish your eligibility, a cart discount or a completed purchase.'
+    link_text = 'تفاصيل الاختبار وحدوده' if ar else 'Test details and limitations'
+    table = f'<div class="terms-wrap"><table class="terms-table"><caption>{caption}</caption><thead><tr>{"".join(f"<th scope=\"col\">{heading}</th>" for heading in headings)}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    return f'<p>{intro}</p>{table}<p class="small-text muted">{note}</p><p><a class="text-link" href="#uae-test-2026-12-28">{link_text}</a></p>'
 
 
 def evidence(lang):
@@ -187,6 +215,7 @@ def page(route, lang, title, description, heading, intro, content, alternate=Non
     schema = schema_script({'@context': 'https://schema.org', '@graph': graph})
     footer_links = ''.join(link(target, label) for target, label in [('about/', 'من نحن'), ('editorial-policy/', 'سياسة التحرير'), ('contact/', 'اتصل بنا')])
     independent = 'Couponova موقع مستقل ولا يدعي اعتمادًا من SHEIN. شروط حسابك والخصم الظاهر قبل الدفع هي المرجع النهائي.' if ar else 'Couponova is independent and does not claim SHEIN endorsement. Your account’s terms and the order summary are the final reference.'
+    affiliate = 'إفصاح: قد يحصل الموقع على عمولة عند استخدام القسائم المرتبطة بالرمز S4T32 وفق شروط برنامج الشركاء، دون تكلفة إضافية عليك.' if ar else 'Disclosure: Code Wafra may earn a commission when coupons linked to S4T32 are used, under the affiliate program terms, at no extra cost to you.'
     jump = 'انتقل إلى المحتوى' if ar else 'Skip to content'
     hero_card = card(lang, compact=True).replace('data-coupon-card', 'data-coupon-card id="coupons"', 1) if homepage else ''
     home_css = f'<link rel="stylesheet" href="{PATH}assets/home.css">' if homepage else ''
@@ -223,7 +252,7 @@ def page(route, lang, title, description, heading, intro, content, alternate=Non
   <section class="hero"><div class="container"><p class="eyebrow">COUPONOVA · SHEIN</p><h1>{heading}</h1><p class="hero-description">{intro}</p>{hero_card}</div></section>
   {content}
 </main>
-<footer class="site-footer"><div class="container"><div class="footer-row"><strong>Couponova</strong><nav class="footer-links" aria-label="{'روابط الموقع' if ar else 'Site links'}">{footer_links}{link(store, 'تفاصيل شي ان' if ar else 'Code details')}</nav></div><p class="small-text">{independent}</p><p class="small-text">© <span data-year>2026</span> Couponova</p></div></footer>
+<footer class="site-footer"><div class="container"><div class="footer-row"><strong>Couponova</strong><nav class="footer-links" aria-label="{'روابط الموقع' if ar else 'Site links'}">{footer_links}{link(store, 'تفاصيل شي ان' if ar else 'Code details')}</nav></div><p class="small-text">{independent}</p><p class="small-text">{affiliate}</p><p class="small-text">© <span data-year>2026</span> Couponova</p></div></footer>
 </body>
 </html>
 '''
@@ -250,7 +279,7 @@ for lang, route, alternate in [('ar', '', 'en/'), ('en', 'en/', '')]:
     content += section('how', 'طريقة استخدام الرمز' if ar else 'How to use the code', steps(lang))
     content += section('evidence', 'ما الذي تحققنا منه؟' if ar else 'What did we verify?', evidence(lang))
     content += section('search', 'العثور على معلومات الرمز' if ar else 'Find code information', form)
-    content += section('guides', 'تفاصيل تساعدك قبل الاستخدام' if ar else 'Details to read before use', '<p>' + link('shein/' if ar else 'en/shein/', 'تفاصيل رمز بحث شيان' if ar else 'Code details') + '</p><p>' + link('shein/how-to-use/', 'دليل الاستخدام وأسباب عدم ظهور الحملة' if ar else 'Usage guide in Arabic') + '</p><p>' + link('shein/new-user-code/', 'شروط قسائم المستخدم الجديد' if ar else 'New-user coupon conditions in Arabic') + '</p>')
+    content += section('guides', 'تفاصيل تساعدك قبل الاستخدام' if ar else 'Details to read before use', '<p>' + link('shein/' if ar else 'en/shein/', 'تفاصيل رمز بحث شيان' if ar else 'Code details') + '</p><p>' + link('shein/how-to-use/', 'دليل الاستخدام وأسباب عدم ظهور الحملة' if ar else 'Usage guide in Arabic') + '</p><p>' + link('shein/new-user-code/' if ar else 'en/shein/new-user-code/', 'كود خصم شي ان للمستخدم الجديد' if ar else 'SHEIN discount code for new users') + '</p>')
     content += section('faq', 'أسئلة شائعة' if ar else 'Frequently asked questions', faq_html(values))
     modified.append(page(route, lang, title, description, heading, intro, content, alternate, homepage=True, faqs=values))
 
@@ -263,28 +292,32 @@ for lang, route, alternate in [('ar', 'shein/', 'en/shein/'), ('en', 'en/shein/'
     content += section('conditions', 'قسائم ظهرت في التجربة' if ar else 'Coupons observed in the recording', conditions(lang))
     content += section('how-to-use', 'من البحث إلى مراجعة الخصم' if ar else 'From app search to checking a discount', steps(lang))
     content += section('evidence', 'حدود التحقق' if ar else 'Evidence limits', evidence(lang))
-    content += section('guides', 'اقرأ قبل الاستخدام' if ar else 'Read before use', '<p>' + link('shein/how-to-use/', 'طريقة البحث وأسباب عدم ظهور العرض' if ar else 'Usage guide in Arabic') + '</p><p>' + link('shein/new-user-code/', 'شروط قسائم المستخدم الجديد' if ar else 'New-user conditions in Arabic') + '</p>')
+    content += section('guides', 'اقرأ قبل الاستخدام' if ar else 'Read before use', '<p>' + link('shein/how-to-use/', 'طريقة البحث وأسباب عدم ظهور العرض' if ar else 'Usage guide in Arabic') + '</p><p>' + link('shein/new-user-code/' if ar else 'en/shein/new-user-code/', 'كود خصم شي ان للمستخدم الجديد' if ar else 'SHEIN discount code for new users') + '</p>')
     values = faq_values(lang)
     content += section('faq', 'أسئلة عن الرمز' if ar else 'Questions about the code', faq_html(values))
     modified.append(page(route, lang, title, intro, heading, intro, content, alternate, faqs=values))
 
+new_user_title = 'كود خصم شي ان للمستخدم الجديد: S4T32 | كود وفرة'
+new_user_description = 'كود خصم شي ان للمستخدم الجديد S4T32 يُكتب في بحث التطبيق لا خانة الدفع. اختبار الإمارات 28 ديسمبر 2026 أظهر قسائم بسقوف محددة؛ التوفر الحالي غير مؤكد.'
 intro = 'كود خصم شي ان للمستخدم الجديد هو S4T32: اكتبه في شريط البحث داخل تطبيق SHEIN بحساب جديد، وليس في خانة القسيمة عند الدفع، ثم اجمع القسائم التي تظهر إن كان حسابك مؤهلاً، وراجع مبلغ الخصم في سلة التسوق قبل الدفع. القسائم وشروطها تختلف حسب البلد والحساب وتوقيت الحملة، ولا يُعتمد أي خصم إلا بعد ظهوره في السلة.'
 content = section('codes', 'البحث عن الحملة', card('ar'))
-content += section('conditions', 'النسب والسقوف والأهلية في الفيديو', conditions('ar'))
+content += section('uae-coupon-summary', 'ما الذي ظهر في اختبار الإمارات؟', latest_test_summary('ar'))
+content += section('conditions', 'قسائم ظهرت في مقطع السعودية قبل إدخال الرمز', conditions('ar'))
 content += section('eligibility', 'هل حسابك مؤهل؟', '<p>الحصول على رسالة استلام لا يثبت أهلية الحساب عند الدفع. اقرأ تعريف المستخدم الجديد وشروط المنتجات داخل حسابك، ولا تعتمد على النسبة وحدها. لا ننصح بإنشاء حسابات للتحايل على شروط SHEIN.</p><p>القسائم المعروضة هنا سجل لما ظهر في فيديو، وليست قائمة عروض مؤكدة الآن. راجع القيمة المؤهلة وسقف الخصم والصلاحية قبل استخدام أي قسيمة.</p>')
 content += section('evidence', 'مصدر المعلومات وحدودها', evidence('ar'))
-content += section('uae-test-2026-12-28', 'أحدث اختبار موثق: الإمارات، 28 ديسمبر 2026', '<p>في فيديو قدمته مالكة الموقع بتاريخ الاثنين 28 ديسمبر 2026 (الساعة الظاهرة 1:30–1:31)، بُدّل موقع التطبيق إلى الإمارات (AE) والعملة إلى الدرهم (AED)، ثم كُتب s4t32 في شريط بحث تطبيق SHEIN، فظهرت صفحة WELCOME TO SHEIN ونافذة «تم الاستلام بنجاح!» بقسيمتين للمستخدم الجديد فقط على منتجات مختارة: خصم 60% للطلبات أكثر من AED79 بحد أقصى AED93، وخصم 50% للطلبات أكثر من AED185 بحد أقصى AED102، مع «تنتهي في 1 يوم».</p><p>بعدها ظهرت في قائمة الكوبونات غير المستخدمة أربع قسائم للمستخدم الجديد فقط على منتجات مختارة وبصلاحية قريبة من 24 ساعة: 60% أكثر من AED79 بحد أقصى AED93، و50% أكثر من AED185 بحد أقصى AED102، و30% أكثر من AED399 بحد أقصى AED300، و40% أكثر من AED249 بحد أقصى AED120. قسائم أخرى كانت ظاهرة قبل كتابة الرمز لا ننسبها إلى S4T32، وجزء السعودية عرض قسائم موجودة قبل كتابة الرمز فلا نعده اختباراً للرمز في السعودية.</p><p>هذا يوثق استلام قسائم في حساب واحد بالإمارات في ذلك التاريخ، ولا يثبت تطبيق خصم في السلة أو إتمام شراء، ولا يضمن ظهور القسائم نفسها لحسابك أو بلدك. الفيديو الأصلي محفوظ لدى المالكة ولا يُنشر كما هو لأن اسم المستخدم ظاهر فيه.</p>')
+content += section('uae-test-2026-12-28', 'أحدث اختبار موثق: الإمارات، 28 ديسمبر 2026', '<p>في فيديو قدمته مالكة الموقع بتاريخ الاثنين 28 ديسمبر 2026 (الساعة الظاهرة 1:30–1:31)، بُدّل موقع التطبيق إلى الإمارات (AE) والعملة إلى الدرهم (AED)، ثم كُتب s4t32 في شريط بحث تطبيق SHEIN، فظهرت صفحة WELCOME TO SHEIN ونافذة «تم الاستلام بنجاح!» بقسيمتين للمستخدم الجديد فقط على منتجات مختارة: خصم 60% للطلبات أكثر من AED79 بحد أقصى AED93، وخصم 50% للطلبات أكثر من AED185 بحد أقصى AED102، مع «تنتهي في 1 يوم».</p><p>بعدها أظهرت قائمة الكوبونات غير المستخدمة القسائم الأربع الملخصة أعلاه، للمستخدم الجديد فقط وعلى منتجات مختارة وبصلاحية قريبة من 24 ساعة. قسائم أخرى كانت ظاهرة قبل كتابة الرمز لا ننسبها إلى S4T32، وجزء السعودية عرض قسائم موجودة قبل كتابة الرمز فلا نعده اختباراً للرمز في السعودية.</p><p>هذا يوثق استلام قسائم في حساب واحد بالإمارات في ذلك التاريخ، ولا يثبت تطبيق خصم في السلة أو إتمام شراء، ولا يضمن ظهور القسائم نفسها لحسابك أو بلدك. الفيديو الأصلي محفوظ لدى المالكة ولا يُنشر كما هو لأن اسم المستخدم ظاهر فيه.</p>')
 content += section('how-to-use', 'طريقة الاستخدام الصحيحة', steps('ar'))
 values = [faq_values('ar')[2], faq_values('ar')[4], ('هل يمكن جمع القسائم في الطلب نفسه؟', 'لم يثبت الفيديو إمكانية الجمع. لا تفترض السماح به؛ اتبع شروط SHEIN والقسيمة المختارة. لا تضف النسب معًا.'), ('ما هو أحدث كود خصم شي ان للمستخدم الجديد؟', 'أحدث رمز موثق عندنا للمستخدم الجديد هو S4T32، ويُكتب في شريط البحث داخل تطبيق SHEIN بحساب جديد. أحدث اختبار موثق: الإمارات في 28 ديسمبر 2026، ولا نؤكد أن القسائم نفسها متاحة الآن لكل حساب أو بلد.'), ('كتبت S4T32 ولم تظهر قسائم، ما السبب؟', 'غالباً لأن الحساب ليس جديداً، أو كُتب الرمز في خانة القسيمة عند الدفع بدل شريط البحث، أو اختلف بلد الحساب، أو انتهت الحملة أو تغيرت شروطها. تأكد من كتابة S4T32 كما هو داخل التطبيق وراجع قسم القسائم في حسابك.'), ('هل أجهز حساباً جديداً من الآن لطلبات رمضان؟', 'رمضان متوقع تقريباً في 8 فبراير 2027 ويتأكد برؤية الهلال. لا نعرف عروض رمضان من الآن ولا نعد بها؛ إن كنت ستطلب لأول مرة فجهز حسابك وسلتك مبكراً، واكتب S4T32 في شريط البحث قبل ملء السلة، وراجع القسائم وشروطها في حسابك وقت الطلب.')]
 content += section('not-appearing', 'لماذا قد لا تظهر القسائم؟', '<p>قد لا تظهر القسائم لأن الحساب ليس جديداً، أو كُتب الرمز في خانة القسيمة عند الدفع بدل شريط البحث، أو اختلف بلد الحساب، أو انتهت الحملة أو تغيرت شروطها، أو لم يبلغ الطلب الحد الأدنى أو لم تشمل القسيمة المنتجات المختارة. اعتمد فقط على ما يظهر داخل حسابك في التطبيق.</p><p>في نهاية ديسمبر 2026 ويناير 2027 لا يتغير مكان الرمز: للحساب الجديد اكتب S4T32 في شريط بحث تطبيق SHEIN قبل ملء سلة التسوق. رمضان متوقع تقريباً في 8 فبراير 2027 ويتأكد برؤية الهلال، ولا نعرف عروضه من الآن ولا نعد بها.</p>')
 content += section('faq', 'أسئلة المستخدم الجديد', faq_html(values))
-modified.append(page('shein/new-user-code/', 'ar', 'كود خصم شي ان للمستخدم الجديد ديسمبر 2026: S4T32 وقسائم موثقة بسقوفها | كود وفرة', intro, 'كود خصم شي ان للمستخدم الجديد: S4T32', intro, content, alternate='en/shein/new-user-code/', faqs=values))
+modified.append(page('shein/new-user-code/', 'ar', new_user_title, new_user_description, 'كود خصم شي ان للمستخدم الجديد: S4T32', intro, content, alternate='en/shein/new-user-code/', faqs=values))
 
 intro = 'طريقة استخدام كوبون شي ان تبدأ من بحث التطبيق لفتح حملة. هذا يختلف عن إدخال رمز قسيمة عند الدفع؛ نجاح النسخ أو الاستلام وحده لا يثبت الخصم.'
 content = section('how-to-use', 'خطوات البحث داخل التطبيق', steps('ar'))
 content += section('difference', 'رمز البحث ليس قسيمة الدفع', '<p>رمز البحث يفتح صفحة حملة أو عروض. القسيمة التي تحصل عليها من الحملة لها شروطها الخاصة، وقد تستخدم وفق تعليمات حسابك عند الدفع. لا ننقل خصومات المنتجات الظاهرة في الحملة إلى نسبة ثابتة للرمز.</p><p>إذا لم تظهر الحملة، تحقق من كتابة الرمز والدولة المختارة ونسخة التطبيق وتوفر الحملة. لا نملك دليلًا يحدد سبب فشل تجربة معينة أو بلدًا مضمونًا.</p>')
 content += section('evidence', 'ما يثبته الدليل وما لا يثبته', evidence('ar'))
 content += section('codes', 'بطاقة نسخ الرمز', card('ar', compact=True))
+content += section('new-user-guide', 'معلومات للمستخدم الجديد', '<p>راجع شروط الأهلية والقسائم في ' + link('shein/new-user-code/', 'كود خصم شي ان للمستخدم الجديد') + '.</p>')
 values = [faq_values('ar')[0], faq_values('ar')[4], ('كيف أتأكد من الخصم الحقيقي؟', 'راجع سطر خصم القسيمة وإجمالي الطلب قبل الدفع، وافصل خصم القسيمة عن تخفيضات المنتجات والشحن. لا تحتاج إلى إتمام شراء لمجرد التحقق من المبلغ الظاهر.')]
 content += section('faq', 'أسئلة الاستخدام', faq_html(values))
 modified.append(page('shein/how-to-use/', 'ar', 'طريقة استخدام S4T32 في بحث شي ان | دليل Couponova', intro, 'أين تكتب S4T32 وكيف تتحقق من القسيمة؟', intro, content, faqs=values))
