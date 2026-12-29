@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "store": "SHEIN",
   "primaryCode": "S4T32",
-  "lastReviewed": "2026-12-28",
+  "lastReviewed": "2026-12-29",
   "primaryMarket": "SA",
   "coverage": "not_independently_verified_by_country",
   "verificationPolicy": "تمت مراجعة فيديو قدمه صاحب الموقع. يثبت فتح حملة من بحث تطبيق SHEIN وظهور استلام قسائم بشروط، ولا يثبت تطبيق خصم في السلة أو نجاح الشراء أو الصلاحية العالمية.",
@@ -85,6 +85,106 @@
     }
   ],
   "latestTest": {
+    "code": "S4T32",
+    "country": "SA",
+    "currency": "SAR",
+    "testedAt": "2026-12-29",
+    "displayedTime": "21:26-21:27",
+    "source": "site_owner_submitted_video",
+    "entryPoint": "SHEIN app search bar",
+    "typedAs": "s4t32",
+    "countrySelectionShownInVideo": true,
+    "observedResult": "With app settings showing SA/SAR, searching s4t32 showed WELCOME TO SHEIN and a received-successfully message with about 24 hours countdown; the success popup directly showed two new-users-only coupons expiring in 1 day. The My coupons list then showed new-marked coupons with about 24 hours countdown.",
+    "popupCoupons": [
+      {
+        "discountPercent": 60,
+        "minimumSpend": 32,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 80,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_1_day"
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 152,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 104,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_1_day"
+      }
+    ],
+    "couponsListAfterReceiptMarkedNew": [
+      {
+        "discountPercent": 18,
+        "maximumDiscount": 500,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true
+      },
+      {
+        "discountPercent": 45,
+        "maximumDiscount": 40,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true
+      },
+      {
+        "discountPercent": 60,
+        "minimumSpend": 32,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 80,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 152,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 104,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true
+      },
+      {
+        "discountPercent": 40,
+        "minimumSpend": 265,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 153,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true
+      },
+      {
+        "discountPercent": 30,
+        "minimumSpend": 499,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 319,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true
+      }
+    ],
+    "preExistingCouponsBeforeCodeEntry": 10,
+    "attributionLimit": "Only the two success-popup coupons are documented with confidence as shown by the code entry; the rest are reported as appearing in the coupons list after receipt, without claiming every coupon in the account came from S4T32.",
+    "checkoutDiscountVerified": false,
+    "purchaseVerified": false,
+    "videoPublished": false,
+    "videoPrivacy": "Username visible; original held by owner, not published as-is; text-only documentation."
+  },
+  "previousTestUAE": {
     "code": "S4T32",
     "country": "AE",
     "currency": "AED",
