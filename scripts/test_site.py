@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://codewafra.com/'
 PREFIX = '/'
-GENERATED = ['index.html', 'en/index.html', 'en/shein/index.html', 'shein/index.html', 'shein/how-to-use/index.html', 'en/shein/how-to-use/index.html', 'shein/new-user-code/index.html', 'en/shein/new-user-code/index.html', 'editorial-policy/index.html']
+GENERATED = ['index.html', 'en/index.html', 'en/shein/index.html', 'shein/index.html', 'shein/how-to-use/index.html', 'en/shein/how-to-use/index.html', 'shein/new-user-code/index.html', 'en/shein/new-user-code/index.html', 'shein/ramadan-2027/index.html', 'en/shein/ramadan-2027/index.html', 'shein/eid-al-fitr-2027/index.html', 'en/shein/eid-al-fitr-2027/index.html', 'editorial-policy/index.html']
 
 class Page(HTMLParser):
     def __init__(self):

@@ -33,6 +33,9 @@ PAGE_UPDATED = '2026-11-16'
 TODAY = date.today().isoformat()
 # HTML is written only when this is set; the default run is sitemap-only.
 ALLOW_PAGE_REBUILD = os.environ.get('ALLOW_PAGE_REBUILD') == '1'
+# Seasonal pages are maintained as static HTML (like other store pages) and must
+# stay in sitemap.xml/llms.txt; they link back to the new-user owner pages.
+SEASONAL_STATIC_ROUTES = ('shein/ramadan-2027/', 'en/shein/ramadan-2027/', 'shein/eid-al-fitr-2027/', 'en/shein/eid-al-fitr-2027/')
 rebuilt = []
 
 
