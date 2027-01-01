@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "store": "SHEIN",
   "primaryCode": "S4T32",
-  "lastReviewed": "2026-12-29",
+  "lastReviewed": "2027-01-01",
   "primaryMarket": "SA",
   "coverage": "not_independently_verified_by_country",
   "verificationPolicy": "تمت مراجعة فيديو قدمه صاحب الموقع. يثبت فتح حملة من بحث تطبيق SHEIN وظهور استلام قسائم بشروط، ولا يثبت تطبيق خصم في السلة أو نجاح الشراء أو الصلاحية العالمية.",
@@ -85,6 +85,190 @@
     }
   ],
   "latestTest": {
+    "code": "S4T32",
+    "country": "SA",
+    "currency": "SAR",
+    "testedAt": "2027-01-01",
+    "source": "site_owner_submitted_video",
+    "entryPoint": "SHEIN app search bar",
+    "typedAs": "S4T32",
+    "observedResult": "Searching S4T32 in the SHEIN app search bar showed a received-successfully message with two new-users-only coupons expiring in about 1 day; after receipt the account had 6 coupons and further new-user coupons appeared. Username visible in video; text documentation only, video not published.",
+    "popupCoupons": [
+      {
+        "discountPercent": 60,
+        "minimumSpend": 32,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 80,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 152,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 104,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      }
+    ],
+    "couponCountAfterReceipt": 6,
+    "couponsListAfterReceiptMarkedNew": [
+      {
+        "discountPercent": 18,
+        "minimumSpend": null,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 504,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 45,
+        "minimumSpend": null,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 40,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 60,
+        "minimumSpend": 32,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 80,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 152,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 104,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 40,
+        "minimumSpend": 265,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 153,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 30,
+        "minimumSpend": 499,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 319,
+        "currency": "SAR",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      }
+    ],
+    "checkoutDiscountVerified": false,
+    "purchaseVerified": false,
+    "videoPublished": false,
+    "videoPrivacy": "username_visible_text_only"
+  },
+  "previousTestUAE": {
+    "code": "S4T32",
+    "country": "AE",
+    "currency": "AED",
+    "testedAt": "2026-12-28",
+    "displayedTime": "1:30-1:31",
+    "source": "site_owner_submitted_video",
+    "entryPoint": "SHEIN app search bar",
+    "typedAs": "s4t32",
+    "observedResult": "After switching app location to AE/AED and searching s4t32, WELCOME TO SHEIN appeared with a received-successfully popup showing two new-users-only coupons; the unused-coupons list then showed four new-users-only coupons with about 24 hours validity.",
+    "popupCoupons": [
+      {
+        "discountPercent": 60,
+        "minimumSpend": 79,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 93,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "expirationObserved": "expires_in_1_day"
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 185,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 102,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "expirationObserved": "expires_in_1_day"
+      }
+    ],
+    "unusedListCouponsAfter": [
+      {
+        "discountPercent": 60,
+        "minimumSpend": 79,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 93,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only"
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 185,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 102,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only"
+      },
+      {
+        "discountPercent": 30,
+        "minimumSpend": 399,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 300,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only"
+      },
+      {
+        "discountPercent": 40,
+        "minimumSpend": 249,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 120,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only"
+      }
+    ],
+    "preExistingCouponsNotAttributed": true,
+    "saudiSegment": "Coupons visible before the code was typed; not counted as a Saudi code test.",
+    "checkoutDiscountVerified": false,
+    "purchaseVerified": false,
+    "videoPublished": false,
+    "videoPrivacy": "Username visible; original held by owner, not published as-is."
+  },
+  "previousTestSaudi": {
     "code": "S4T32",
     "country": "SA",
     "currency": "SAR",
@@ -184,7 +368,7 @@
     "videoPublished": false,
     "videoPrivacy": "Username visible; original held by owner, not published as-is; text-only documentation."
   },
-  "previousTestUAE": {
+  "previousTestUAE2026": {
     "code": "S4T32",
     "country": "AE",
     "currency": "AED",
@@ -260,5 +444,139 @@
     "purchaseVerified": false,
     "videoPublished": false,
     "videoPrivacy": "Username visible; original held by owner, not published as-is."
+  },
+  "latestTestUAE": {
+    "code": "S4T32",
+    "country": "AE",
+    "currency": "AED",
+    "testedAt": "2027-01-01",
+    "source": "site_owner_submitted_video",
+    "entryPoint": "SHEIN app search bar",
+    "typedAs": "S4T32",
+    "countrySelectionShownInVideo": true,
+    "observedResult": "With country AE and currency AED, searching S4T32 in the SHEIN app search bar showed a received-successfully message with two new-users-only coupons expiring in about 1 day; after receipt the account had 8 coupons instead of 4 and two further new-user coupons appeared. The four coupons present before the code was typed are not attributed to S4T32. Username visible in video; text documentation only, video not published.",
+    "popupCoupons": [
+      {
+        "discountPercent": 60,
+        "minimumSpend": 79,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 93,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 185,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 102,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      }
+    ],
+    "newUserCouponsAfterReceipt": [
+      {
+        "discountPercent": 60,
+        "minimumSpend": 79,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 93,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 185,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 102,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 40,
+        "minimumSpend": 249,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 120,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 30,
+        "minimumSpend": 399,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 300,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      }
+    ],
+    "couponCountBefore": 4,
+    "couponCountAfterReceipt": 8,
+    "unusedListCouponsAfter": [
+      {
+        "discountPercent": 60,
+        "minimumSpend": 79,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 93,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 50,
+        "minimumSpend": 185,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 102,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 40,
+        "minimumSpend": 249,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 120,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      },
+      {
+        "discountPercent": 30,
+        "minimumSpend": 399,
+        "minimumSpendOperator": ">",
+        "maximumDiscount": 300,
+        "currency": "AED",
+        "audience": "new_users_only",
+        "products": "selected_products_only",
+        "firstOrderOnly": true,
+        "expirationObserved": "expires_in_about_1_day"
+      }
+    ],
+    "preExistingCouponsNotAttributed": 4,
+    "checkoutDiscountVerified": false,
+    "purchaseVerified": false,
+    "videoPublished": false,
+    "videoPrivacy": "username_visible_text_only"
   }
 }
